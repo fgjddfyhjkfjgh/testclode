@@ -611,6 +611,29 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        /* Notification animations */
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
     </style>
 </head>
 <body>
@@ -898,10 +921,115 @@
         }
 
         // Form submission handler
-        function handleSubmit(event) {
+        async function handleSubmit(event) {
             event.preventDefault();
-            alert('Thanks for your interest! We\'ll be in touch within 24 hours to discuss your custom board.');
-            event.target.reset();
+
+            const form = event.target;
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+
+            // Disable button and show loading state
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+
+            // Collect form data
+            const formData = {
+                name: form.querySelector('#name').value,
+                email: form.querySelector('#email').value,
+                boardType: form.querySelector('#board-type').value,
+                experience: form.querySelector('#experience').value,
+                message: form.querySelector('#message').value
+            };
+
+            try {
+                const response = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    // Show success message
+                    showNotification('success', data.message);
+                    form.reset();
+                } else {
+                    // Show error message
+                    showNotification('error', data.error || 'Something went wrong. Please try again.');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showNotification('error', 'Connection error. Please check your internet and try again.');
+            } finally {
+                // Restore button state
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
+            }
+        }
+
+        // Notification helper function
+        function showNotification(type, message) {
+            // Remove existing notification if any
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <span>${message}</span>
+                <button onclick="this.parentElement.remove()">&times;</button>
+            `;
+
+            // Add styles
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                padding: 1rem 2rem;
+                border-radius: 10px;
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                z-index: 9999;
+                animation: slideIn 0.3s ease;
+                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+                max-width: 400px;
+            `;
+
+            if (type === 'success') {
+                notification.style.background = '#27ae60';
+                notification.style.color = 'white';
+            } else {
+                notification.style.background = '#e74c3c';
+                notification.style.color = 'white';
+            }
+
+            const closeBtn = notification.querySelector('button');
+            closeBtn.style.cssText = `
+                background: none;
+                border: none;
+                color: white;
+                font-size: 1.5rem;
+                cursor: pointer;
+                padding: 0;
+                line-height: 1;
+            `;
+
+            document.body.appendChild(notification);
+
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.style.animation = 'slideOut 0.3s ease';
+                    setTimeout(() => notification.remove(), 300);
+                }
+            }, 5000);
         }
 
         // Smooth scroll for anchor links
