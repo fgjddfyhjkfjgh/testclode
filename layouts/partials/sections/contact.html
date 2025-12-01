@@ -1,0 +1,83 @@
+{{/* Contact/Newsletter Section */}}
+<section id="contact" class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-12">
+
+      {{ if .Site.Params.showNewsletter }}
+      <!-- Newsletter -->
+      <div>
+        <h2 class="font-heading text-3xl font-bold mb-4">
+          Restez Informé
+        </h2>
+        <p class="text-gray-600 mb-6">
+          Recevez nos dernières actualités et offres exclusives directement dans votre boîte mail.
+        </p>
+        <form id="signup" class="flex flex-col sm:flex-row gap-4">
+          <input
+            type="email"
+            placeholder="Votre email"
+            class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none"
+            required
+          >
+          <button
+            type="submit"
+            class="px-8 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 transition-all"
+          >
+            S'inscrire
+          </button>
+        </form>
+        <p class="mt-4 text-sm text-gray-500">
+          Nous respectons votre vie privée. Désabonnement possible à tout moment.
+        </p>
+      </div>
+      {{ end }}
+
+      {{ if .Site.Params.showContactForm }}
+      <!-- Contact Form -->
+      <div>
+        <h2 class="font-heading text-3xl font-bold mb-4">
+          Une Question ?
+        </h2>
+        <p class="text-gray-600 mb-6">
+          Notre équipe vous répond sous 24h.
+        </p>
+        <form class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <input
+              type="text"
+              placeholder="Prénom"
+              class="px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none"
+              required
+            >
+            <input
+              type="text"
+              placeholder="Nom"
+              class="px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none"
+              required
+            >
+          </div>
+          <input
+            type="email"
+            placeholder="Email"
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none"
+            required
+          >
+          <textarea
+            placeholder="Votre message"
+            rows="4"
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none"
+            required
+          ></textarea>
+          <button
+            type="submit"
+            class="w-full sm:w-auto px-8 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 transition-all"
+          >
+            Envoyer
+          </button>
+        </form>
+      </div>
+      {{ end }}
+
+    </div>
+  </div>
+</section>

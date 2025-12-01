@@ -1,0 +1,42 @@
+{{ define "main" }}
+
+<!-- Hero Section -->
+{{ partial "sections/hero.html" . }}
+
+<!-- Social Proof Bar -->
+{{ if .Site.Params.showLogos }}
+{{ partial "sections/logos.html" . }}
+{{ end }}
+
+<!-- Features Section -->
+{{ if .Site.Params.showFeatures }}
+{{ partial "sections/features.html" . }}
+{{ end }}
+
+<!-- Stats Section -->
+{{ if .Site.Params.showStats }}
+{{ partial "sections/stats.html" . }}
+{{ end }}
+
+<!-- Testimonials Section -->
+{{ if .Site.Params.showTestimonials }}
+{{ partial "sections/testimonials.html" . }}
+{{ end }}
+
+<!-- Pricing Section -->
+{{ if .Site.Params.showPricing }}
+{{ partial "sections/pricing.html" . }}
+{{ end }}
+
+<!-- CTA Section -->
+{{ partial "sections/cta.html" . }}
+
+<!-- Contact/Newsletter Section -->
+{{ if or .Site.Params.showContactForm .Site.Params.showNewsletter }}
+{{ partial "sections/contact.html" . }}
+{{ end }}
+
+<!-- Footer -->
+{{ partial "sections/footer.html" . }}
+
+{{ end }}

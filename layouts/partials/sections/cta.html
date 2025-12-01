@@ -1,0 +1,27 @@
+{{/* CTA Section */}}
+<section class="py-20 bg-gray-900">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h2 class="font-heading text-3xl sm:text-4xl font-bold text-white mb-6">
+      Prêt à Commencer ?
+    </h2>
+    <p class="text-xl text-gray-300 mb-8">
+      Rejoignez des milliers de clients satisfaits dès aujourd'hui
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="{{ .Site.Params.ctaUrl | default "#signup" }}"
+         class="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-white bg-primary rounded-lg hover:bg-primary/90 transition-all transform hover:scale-105 shadow-lg">
+        {{ .Site.Params.ctaText | default "Commencer Maintenant" }}
+        <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+        </svg>
+      </a>
+      <a href="#contact"
+         class="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-white border-2 border-white/30 rounded-lg hover:bg-white/10 transition-all">
+        Nous Contacter
+      </a>
+    </div>
+    <p class="mt-6 text-gray-400 text-sm">
+      Essai gratuit - Pas de carte de crédit requise
+    </p>
+  </div>
+</section>

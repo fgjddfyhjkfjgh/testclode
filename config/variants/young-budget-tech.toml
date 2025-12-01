@@ -1,0 +1,46 @@
+# Variant: Young + Budget + Tech
+# Target: 18-25 ans, budget conscient, intéressé par la tech
+
+# Override base config
+title = "TechApp - Pour les Makers"
+
+[params]
+  # Demographic targeting
+  targetAge = "young"
+  targetClass = "budget"
+  targetGender = "all"
+  vertical = "tech"
+
+  # Content - Tone: casual, energetic
+  headline = "Lance ton projet tech aujourd'hui"
+  subheadline = "L'outil qu'utilisent les devs et créateurs pour passer de l'idée au produit."
+  ctaText = "Essayer Gratuitement"
+  ctaUrl = "#signup"
+  secondaryCtaText = "Voir la démo"
+  secondaryCtaUrl = "#demo"
+
+  # Visual style
+  colorScheme = "bold"
+  layoutStyle = "hero-split"
+  fontStyle = "sans"
+
+  # Sections
+  showTestimonials = true
+  showStats = true
+  showLogos = true
+  showFeatures = true
+  featuresCount = 6
+  showPricing = true
+  showContactForm = false
+  showNewsletter = true
+
+[params.colors]
+  primary = "#8B5CF6"
+  secondary = "#EC4899"
+  accent = "#F59E0B"
+  background = "#FFFFFF"
+  text = "#1F2937"
+
+[params.seo]
+  description = "La plateforme préférée des jeunes développeurs pour créer, itérer et lancer leurs projets tech."
+  keywords = ["startup", "dev", "coding", "maker", "projet tech", "gratuit"]

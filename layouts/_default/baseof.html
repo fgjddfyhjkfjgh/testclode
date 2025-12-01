@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.LanguageCode | default "fr" }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+  <title>{{ .Title }} | {{ .Site.Title }}</title>
+
+  <!-- SEO -->
+  <meta name="description" content="{{ .Params.description | default .Site.Params.seo.description }}">
+  <meta name="keywords" content="{{ delimit (.Params.keywords | default .Site.Params.seo.keywords) ", " }}">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="{{ .Title }}">
+  <meta property="og:description" content="{{ .Params.description | default .Site.Params.seo.description }}">
+  <meta property="og:image" content="{{ .Site.Params.seo.ogImage | absURL }}">
+  <meta property="og:type" content="website">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ .Title }}">
+  <meta name="twitter:description" content="{{ .Params.description | default .Site.Params.seo.description }}">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+
+  <!-- Fonts - Google Fonts -->
+  {{ if eq .Site.Params.fontStyle "serif" }}
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+  {{ else if eq .Site.Params.fontStyle "mixed" }}
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  {{ else }}
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  {{ end }}
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '{{ .Site.Params.colors.primary | default "#3B82F6" }}',
+            secondary: '{{ .Site.Params.colors.secondary | default "#10B981" }}',
+            accent: '{{ .Site.Params.colors.accent | default "#F59E0B" }}',
+          },
+          fontFamily: {
+            {{ if eq .Site.Params.fontStyle "serif" }}
+            heading: ['Playfair Display', 'serif'],
+            body: ['Source Sans Pro', 'sans-serif'],
+            {{ else if eq .Site.Params.fontStyle "mixed" }}
+            heading: ['Poppins', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+            {{ else }}
+            heading: ['Inter', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+            {{ end }}
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="/css/custom.css">
+
+  {{ block "head" . }}{{ end }}
+
+  <!-- Analytics -->
+  {{ if .Site.Params.tracking.googleAnalytics }}
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ .Site.Params.tracking.googleAnalytics }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '{{ .Site.Params.tracking.googleAnalytics }}');
+  </script>
+  {{ end }}
+</head>
+<body class="font-body antialiased" style="background-color: {{ .Site.Params.colors.background | default "#FFFFFF" }}; color: {{ .Site.Params.colors.text | default "#1F2937" }};">
+
+  {{ block "main" . }}{{ end }}
+
+  <!-- Custom Scripts -->
+  <script src="/js/main.js"></script>
+
+  {{ block "scripts" . }}{{ end }}
+</body>
+</html>

@@ -1,0 +1,62 @@
+# Testimonials - Customize per demographic
+# Use different testimonials for different target audiences
+
+[[testimonials]]
+  id = "testimonial1"
+  name = "Marie L."
+  role = "Entrepreneur"
+  company = "StartupXYZ"
+  avatar = "/images/avatars/marie.jpg"
+  quote = "Cette solution a transformé mon business. Je recommande à 100%!"
+  rating = 5
+  demographic_tags = ["adult", "premium", "tech"]
+
+[[testimonials]]
+  id = "testimonial2"
+  name = "Thomas R."
+  role = "Directeur Marketing"
+  company = "AgenceDigitale"
+  avatar = "/images/avatars/thomas.jpg"
+  quote = "ROI multiplié par 3 en seulement 2 mois. Incroyable!"
+  rating = 5
+  demographic_tags = ["adult", "middle", "tech"]
+
+[[testimonials]]
+  id = "testimonial3"
+  name = "Sophie M."
+  role = "Freelance"
+  company = ""
+  avatar = "/images/avatars/sophie.jpg"
+  quote = "Enfin une solution simple et abordable. Parfait pour débuter!"
+  rating = 5
+  demographic_tags = ["young", "budget", "general"]
+
+[[testimonials]]
+  id = "testimonial4"
+  name = "Jean-Pierre D."
+  role = "PDG"
+  company = "IndustriesFR"
+  avatar = "/images/avatars/jp.jpg"
+  quote = "Le service client est exceptionnel. Vraiment à l'écoute."
+  rating = 5
+  demographic_tags = ["senior", "luxury", "finance"]
+
+[[testimonials]]
+  id = "testimonial5"
+  name = "Léa B."
+  role = "Étudiante"
+  company = "HEC Paris"
+  avatar = "/images/avatars/lea.jpg"
+  quote = "Super app! Facile à utiliser et vraiment utile au quotidien."
+  rating = 5
+  demographic_tags = ["young", "budget", "education"]
+
+[[testimonials]]
+  id = "testimonial6"
+  name = "François T."
+  role = "Retraité"
+  company = ""
+  avatar = "/images/avatars/francois.jpg"
+  quote = "J'avais des doutes au début, mais le support m'a tout expliqué. Très satisfait."
+  rating = 5
+  demographic_tags = ["senior", "middle", "health"]

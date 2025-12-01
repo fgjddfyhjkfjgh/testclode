@@ -1,0 +1,44 @@
+# Feature blocks for landing pages
+# Define your product/service features here
+
+[[features]]
+  id = "feature1"
+  icon = "zap"
+  title = "Rapide et Efficace"
+  description = "Obtenez des résultats en quelques minutes, pas en quelques jours."
+  highlight = true
+
+[[features]]
+  id = "feature2"
+  icon = "shield"
+  title = "100% Sécurisé"
+  description = "Vos données sont protégées par un chiffrement de niveau bancaire."
+  highlight = false
+
+[[features]]
+  id = "feature3"
+  icon = "users"
+  title = "Support 24/7"
+  description = "Notre équipe est là pour vous aider à tout moment."
+  highlight = false
+
+[[features]]
+  id = "feature4"
+  icon = "trending-up"
+  title = "Résultats Prouvés"
+  description = "Plus de 10 000 clients satisfaits nous font confiance."
+  highlight = true
+
+[[features]]
+  id = "feature5"
+  icon = "refresh"
+  title = "Mises à Jour Régulières"
+  description = "Nouvelles fonctionnalités chaque mois, sans frais supplémentaires."
+  highlight = false
+
+[[features]]
+  id = "feature6"
+  icon = "credit-card"
+  title = "Sans Engagement"
+  description = "Annulez à tout moment, sans questions ni frais cachés."
+  highlight = false

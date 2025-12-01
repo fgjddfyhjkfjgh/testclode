@@ -1,0 +1,45 @@
+# Variant: Senior + Middle + Health
+# Target: 46+ ans, classe moyenne, santé/bien-être
+
+title = "VitalSanté - Votre Bien-être"
+
+[params]
+  # Demographic targeting
+  targetAge = "senior"
+  targetClass = "middle"
+  targetGender = "all"
+  vertical = "health"
+
+  # Content - Tone: trustworthy, reassuring
+  headline = "Prenez soin de votre santé en toute confiance"
+  subheadline = "Un accompagnement personnalisé par des professionnels de santé certifiés."
+  ctaText = "Prendre Rendez-vous"
+  ctaUrl = "#contact"
+  secondaryCtaText = "En savoir plus"
+  secondaryCtaUrl = "#features"
+
+  # Visual style
+  colorScheme = "nature"
+  layoutStyle = "hero-center"
+  fontStyle = "serif"
+
+  # Sections
+  showTestimonials = true
+  showStats = true
+  showLogos = true
+  showFeatures = true
+  featuresCount = 3
+  showPricing = true
+  showContactForm = true
+  showNewsletter = false
+
+[params.colors]
+  primary = "#15803D"
+  secondary = "#0D9488"
+  accent = "#84CC16"
+  background = "#F0FDF4"
+  text = "#14532D"
+
+[params.seo]
+  description = "Programme de santé et bien-être personnalisé. Suivi par des professionnels certifiés. Satisfaction garantie."
+  keywords = ["santé", "bien-être", "médecin", "suivi", "senior", "confiance"]

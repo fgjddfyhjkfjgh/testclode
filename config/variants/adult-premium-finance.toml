@@ -1,0 +1,45 @@
+# Variant: Adult + Premium + Finance
+# Target: 26-45 ans, premium, secteur finance/investissement
+
+title = "InvestPro - Gestion Patrimoniale"
+
+[params]
+  # Demographic targeting
+  targetAge = "adult"
+  targetClass = "premium"
+  targetGender = "all"
+  vertical = "finance"
+
+  # Content - Tone: professional, confident
+  headline = "Optimisez votre patrimoine avec les experts"
+  subheadline = "Solutions d'investissement personnalisées pour atteindre vos objectifs financiers."
+  ctaText = "Demander une Consultation"
+  ctaUrl = "#contact"
+  secondaryCtaText = "Découvrir nos solutions"
+  secondaryCtaUrl = "#features"
+
+  # Visual style
+  colorScheme = "trust"
+  layoutStyle = "hero-center"
+  fontStyle = "mixed"
+
+  # Sections
+  showTestimonials = true
+  showStats = true
+  showLogos = true
+  showFeatures = true
+  featuresCount = 3
+  showPricing = false
+  showContactForm = true
+  showNewsletter = true
+
+[params.colors]
+  primary = "#1E3A5F"
+  secondary = "#0D9488"
+  accent = "#C9A962"
+  background = "#FDFCFB"
+  text = "#1E293B"
+
+[params.seo]
+  description = "Cabinet de gestion patrimoniale indépendant. Conseil personnalisé pour optimiser vos investissements."
+  keywords = ["investissement", "patrimoine", "gestion", "finance", "épargne", "conseiller"]

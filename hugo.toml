@@ -1,0 +1,99 @@
+# Hugo Landing Page Iterator
+# Base configuration - override per demographic in /config/_default/ or via CLI
+
+baseURL = "https://example.com/"
+languageCode = "fr-fr"
+title = "Landing Page Iterator"
+theme = ""
+
+# Build settings
+buildDrafts = false
+buildFuture = false
+buildExpired = false
+
+[params]
+  # === DEMOGRAPHIC TARGETING ===
+  # These can be overridden per landing page variant
+
+  # Age targeting: "young" (18-25), "adult" (26-45), "senior" (46+)
+  targetAge = "adult"
+
+  # Social class: "budget", "middle", "premium", "luxury"
+  targetClass = "middle"
+
+  # Gender: "all", "male", "female"
+  targetGender = "all"
+
+  # Location type: "urban", "suburban", "rural"
+  locationType = "urban"
+
+  # Industry/Interest vertical
+  vertical = "general"
+
+  # === LANDING PAGE CONTENT ===
+  headline = "Votre Titre Accrocheur Ici"
+  subheadline = "Une proposition de valeur claire et concise"
+  ctaText = "Commencer Maintenant"
+  ctaUrl = "#signup"
+
+  # Hero section
+  heroImage = "/images/hero.jpg"
+  heroVideo = ""
+
+  # Social proof
+  showTestimonials = true
+  showStats = true
+  showLogos = true
+
+  # Features (defined in data/features.toml)
+  showFeatures = true
+  featuresCount = 3
+
+  # Pricing
+  showPricing = false
+
+  # Contact/CTA
+  showContactForm = true
+  showNewsletter = true
+
+  # === STYLE VARIANTS ===
+  # colorScheme: "modern", "classic", "bold", "minimal", "warm", "cool"
+  colorScheme = "modern"
+
+  # layout: "hero-center", "hero-left", "hero-split", "video-bg"
+  layoutStyle = "hero-center"
+
+  # Font pairing: "sans", "serif", "mixed"
+  fontStyle = "sans"
+
+[params.colors]
+  primary = "#3B82F6"
+  secondary = "#10B981"
+  accent = "#F59E0B"
+  background = "#FFFFFF"
+  text = "#1F2937"
+
+[params.company]
+  name = "Votre Entreprise"
+  logo = "/images/logo.svg"
+  email = "contact@example.com"
+  phone = "+33 1 23 45 67 89"
+
+[params.seo]
+  description = "Description pour les moteurs de recherche"
+  keywords = ["mot-clé1", "mot-clé2"]
+  ogImage = "/images/og-image.jpg"
+
+[params.tracking]
+  googleAnalytics = ""
+  facebookPixel = ""
+  hotjar = ""
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+[outputs]
+  home = ["HTML"]
+  page = ["HTML"]

@@ -1,0 +1,110 @@
+# Social Class / Budget Configurations
+# Pricing perception and value proposition adjustments
+
+[budget]
+  name = "Budget Conscient"
+  priceRange = "€"
+  tone = "value-focused"
+  colorScheme = "warm"
+  headline_approach = "Économisez sans compromis"
+  key_messages = [
+    "Meilleur rapport qualité-prix",
+    "Sans frais cachés",
+    "Accessible à tous"
+  ]
+  objections = [
+    "Trop cher",
+    "Pas dans mon budget",
+    "Y a-t-il des alternatives moins chères?"
+  ]
+  proof_elements = [
+    "Comparaison de prix",
+    "Calculateur d'économies",
+    "Garantie satisfait ou remboursé"
+  ]
+  cta_examples = [
+    "Commencer gratuitement",
+    "Essai sans engagement",
+    "Voir les prix"
+  ]
+
+[middle]
+  name = "Classe Moyenne"
+  priceRange = "€€"
+  tone = "balanced"
+  colorScheme = "modern"
+  headline_approach = "Le meilleur investissement"
+  key_messages = [
+    "Qualité professionnelle",
+    "Rapport qualité-prix optimal",
+    "Résultats garantis"
+  ]
+  objections = [
+    "Est-ce que ça vaut le coup?",
+    "Quels sont les résultats?",
+    "Combien de temps avant de voir des résultats?"
+  ]
+  proof_elements = [
+    "Études de cas",
+    "Témoignages vérifiés",
+    "Statistiques de succès"
+  ]
+  cta_examples = [
+    "Demander une démo",
+    "Obtenir mon devis",
+    "Parler à un expert"
+  ]
+
+[premium]
+  name = "Premium"
+  priceRange = "€€€"
+  tone = "sophisticated"
+  colorScheme = "minimal"
+  headline_approach = "L'excellence à votre service"
+  key_messages = [
+    "Service personnalisé",
+    "Qualité supérieure",
+    "Expérience exclusive"
+  ]
+  objections = [
+    "Qu'est-ce qui justifie ce prix?",
+    "Quels avantages exclusifs?",
+    "Quel niveau de service?"
+  ]
+  proof_elements = [
+    "Témoignages de leaders",
+    "Certifications et awards",
+    "Partenaires prestigieux"
+  ]
+  cta_examples = [
+    "Réserver une consultation",
+    "Découvrir l'offre premium",
+    "Accéder maintenant"
+  ]
+
+[luxury]
+  name = "Luxe"
+  priceRange = "€€€€"
+  tone = "exclusive"
+  colorScheme = "classic"
+  headline_approach = "Pour ceux qui exigent le meilleur"
+  key_messages = [
+    "Sur mesure",
+    "Exclusivité absolue",
+    "Excellence incomparable"
+  ]
+  objections = [
+    "Pourquoi pas le meilleur?",
+    "Quelles garanties d'exclusivité?",
+    "Quel accompagnement VIP?"
+  ]
+  proof_elements = [
+    "Clients célèbres (avec permission)",
+    "Artisanat et détails",
+    "Nombre limité de places"
+  ]
+  cta_examples = [
+    "Prendre rendez-vous",
+    "Rejoindre le cercle privé",
+    "Candidater"
+  ]

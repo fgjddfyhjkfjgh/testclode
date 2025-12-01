@@ -1,0 +1,80 @@
+# Industry/Interest Verticals
+# Customize messaging per industry or interest area
+
+[tech]
+  name = "Tech / SaaS"
+  icon = "laptop"
+  keywords = ["innovation", "automatisation", "productivité", "intégration"]
+  pain_points = [
+    "Trop d'outils différents",
+    "Manque d'intégration",
+    "Courbe d'apprentissage"
+  ]
+  benefits_focus = ["Gain de temps", "Automatisation", "Analytics"]
+  social_proof = ["Logos tech", "Intégrations", "Uptime stats"]
+  cta_focus = "Essai gratuit"
+
+[health]
+  name = "Santé / Bien-être"
+  icon = "heart"
+  keywords = ["santé", "bien-être", "naturel", "équilibre"]
+  pain_points = [
+    "Manque d'énergie",
+    "Stress quotidien",
+    "Objectifs de santé"
+  ]
+  benefits_focus = ["Résultats visibles", "Approche holistique", "Accompagnement"]
+  social_proof = ["Transformations avant/après", "Avis certifiés", "Experts reconnus"]
+  cta_focus = "Bilan gratuit"
+
+[finance]
+  name = "Finance / Investissement"
+  icon = "chart"
+  keywords = ["rendement", "sécurité", "patrimoine", "liberté financière"]
+  pain_points = [
+    "Incertitude économique",
+    "Complexité fiscale",
+    "Inflation"
+  ]
+  benefits_focus = ["Sécurité", "Performance", "Transparence"]
+  social_proof = ["Rendements historiques", "Agréments", "Témoignages investisseurs"]
+  cta_focus = "Simulation gratuite"
+
+[education]
+  name = "Éducation / Formation"
+  icon = "book"
+  keywords = ["compétences", "carrière", "certification", "apprentissage"]
+  pain_points = [
+    "Compétences obsolètes",
+    "Reconversion",
+    "Manque de temps pour se former"
+  ]
+  benefits_focus = ["Certification reconnue", "À votre rythme", "Emploi garanti"]
+  social_proof = ["Alumni success stories", "Partenaires entreprises", "Taux de placement"]
+  cta_focus = "Programme gratuit"
+
+[ecommerce]
+  name = "E-commerce / Retail"
+  icon = "cart"
+  keywords = ["livraison", "qualité", "choix", "prix"]
+  pain_points = [
+    "Confiance dans le produit",
+    "Délais de livraison",
+    "Retours compliqués"
+  ]
+  benefits_focus = ["Livraison rapide", "Retours faciles", "Qualité garantie"]
+  social_proof = ["Avis clients", "Note Trustpilot", "Nombre de commandes"]
+  cta_focus = "Commander maintenant"
+
+[realestate]
+  name = "Immobilier"
+  icon = "home"
+  keywords = ["investissement", "patrimoine", "location", "achat"]
+  pain_points = [
+    "Prix élevés",
+    "Paperasse administrative",
+    "Trouver le bon bien"
+  ]
+  benefits_focus = ["Accompagnement complet", "Biens sélectionnés", "Financement facilité"]
+  social_proof = ["Transactions réalisées", "Témoignages propriétaires", "Partenaires bancaires"]
+  cta_focus = "Estimation gratuite"

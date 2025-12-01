@@ -1,0 +1,80 @@
+# Age Group Configurations
+# Use these presets to quickly target different age demographics
+
+[young]
+  name = "Jeunes (18-25)"
+  range = "18-25"
+  tone = "casual"
+  colorScheme = "bold"
+  fontStyle = "sans"
+  ctaStyle = "energetic"
+  headline_examples = [
+    "Rejoins la communauté",
+    "C'est ton moment",
+    "Lance-toi maintenant"
+  ]
+  pain_points = [
+    "Budget limité",
+    "Manque d'expérience",
+    "Recherche d'authenticité"
+  ]
+  values = [
+    "Innovation",
+    "Communauté",
+    "Flexibilité",
+    "Impact social"
+  ]
+  platforms = ["Instagram", "TikTok", "Snapchat"]
+  content_style = "Video, memes, stories courtes"
+
+[adult]
+  name = "Adultes (26-45)"
+  range = "26-45"
+  tone = "professional"
+  colorScheme = "modern"
+  fontStyle = "mixed"
+  ctaStyle = "confident"
+  headline_examples = [
+    "Optimisez votre potentiel",
+    "La solution qui fait la différence",
+    "Passez au niveau supérieur"
+  ]
+  pain_points = [
+    "Manque de temps",
+    "Équilibre vie pro/perso",
+    "ROI et efficacité"
+  ]
+  values = [
+    "Efficacité",
+    "Qualité",
+    "Fiabilité",
+    "Croissance"
+  ]
+  platforms = ["LinkedIn", "Facebook", "Email"]
+  content_style = "Articles, études de cas, webinaires"
+
+[senior]
+  name = "Seniors (46+)"
+  range = "46+"
+  tone = "trustworthy"
+  colorScheme = "classic"
+  fontStyle = "serif"
+  ctaStyle = "reassuring"
+  headline_examples = [
+    "Une solution éprouvée",
+    "La confiance avant tout",
+    "Simplicité et fiabilité"
+  ]
+  pain_points = [
+    "Complexité technologique",
+    "Sécurité et confiance",
+    "Support personnalisé"
+  ]
+  values = [
+    "Tradition",
+    "Service",
+    "Sécurité",
+    "Expertise"
+  ]
+  platforms = ["Facebook", "Email", "TV/Radio"]
+  content_style = "Témoignages, garanties, support téléphonique"

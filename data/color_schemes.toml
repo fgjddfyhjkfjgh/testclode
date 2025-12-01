@@ -1,0 +1,90 @@
+# Color Scheme Presets
+# Easily switch visual identity per demographic
+
+[modern]
+  name = "Modern"
+  primary = "#3B82F6"
+  secondary = "#10B981"
+  accent = "#F59E0B"
+  background = "#FFFFFF"
+  surface = "#F9FAFB"
+  text = "#1F2937"
+  textLight = "#6B7280"
+  gradient = "from-blue-500 to-cyan-500"
+
+[classic]
+  name = "Classique"
+  primary = "#1E3A5F"
+  secondary = "#8B7355"
+  accent = "#C9A962"
+  background = "#FDFCFB"
+  surface = "#F5F3EF"
+  text = "#2D2D2D"
+  textLight = "#666666"
+  gradient = "from-slate-700 to-slate-900"
+
+[bold]
+  name = "Audacieux"
+  primary = "#E11D48"
+  secondary = "#7C3AED"
+  accent = "#FBBF24"
+  background = "#FFFFFF"
+  surface = "#FEF2F2"
+  text = "#111827"
+  textLight = "#4B5563"
+  gradient = "from-rose-500 to-purple-600"
+
+[minimal]
+  name = "Minimaliste"
+  primary = "#000000"
+  secondary = "#525252"
+  accent = "#A3A3A3"
+  background = "#FFFFFF"
+  surface = "#FAFAFA"
+  text = "#171717"
+  textLight = "#737373"
+  gradient = "from-neutral-800 to-neutral-900"
+
+[warm]
+  name = "Chaleureux"
+  primary = "#EA580C"
+  secondary = "#DC2626"
+  accent = "#FACC15"
+  background = "#FFFBEB"
+  surface = "#FEF3C7"
+  text = "#451A03"
+  textLight = "#92400E"
+  gradient = "from-orange-500 to-amber-500"
+
+[cool]
+  name = "Frais"
+  primary = "#0891B2"
+  secondary = "#0D9488"
+  accent = "#22D3EE"
+  background = "#F0FDFA"
+  surface = "#CCFBF1"
+  text = "#134E4A"
+  textLight = "#115E59"
+  gradient = "from-cyan-500 to-teal-500"
+
+[trust]
+  name = "Confiance"
+  primary = "#1D4ED8"
+  secondary = "#059669"
+  accent = "#F97316"
+  background = "#FFFFFF"
+  surface = "#EFF6FF"
+  text = "#1E293B"
+  textLight = "#64748B"
+  gradient = "from-blue-600 to-blue-800"
+
+[nature]
+  name = "Nature"
+  primary = "#15803D"
+  secondary = "#65A30D"
+  accent = "#84CC16"
+  background = "#F0FDF4"
+  surface = "#DCFCE7"
+  text = "#14532D"
+  textLight = "#166534"
+  gradient = "from-green-600 to-emerald-600"

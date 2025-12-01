@@ -1,0 +1,99 @@
+{{/* Hero Section - Multiple layout styles */}}
+{{ $layoutStyle := .Site.Params.layoutStyle | default "hero-center" }}
+
+<section id="hero" class="relative min-h-screen flex items-center">
+  <!-- Background -->
+  {{ if .Site.Params.heroVideo }}
+  <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover">
+    <source src="{{ .Site.Params.heroVideo }}" type="video/mp4">
+  </video>
+  <div class="absolute inset-0 bg-black/50"></div>
+  {{ else if .Site.Params.heroImage }}
+  <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('{{ .Site.Params.heroImage }}');">
+    <div class="absolute inset-0 bg-black/40"></div>
+  </div>
+  {{ else }}
+  <div class="absolute inset-0 bg-gradient-to-br from-primary/10 via-white to-secondary/10"></div>
+  {{ end }}
+
+  <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    {{ if eq $layoutStyle "hero-center" }}
+    <!-- Centered Layout -->
+    <div class="text-center max-w-4xl mx-auto">
+      <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 {{ if or .Site.Params.heroVideo .Site.Params.heroImage }}text-white{{ end }}">
+        {{ .Site.Params.headline | default "Votre Titre Accrocheur" }}
+      </h1>
+      <p class="text-xl sm:text-2xl mb-8 {{ if or .Site.Params.heroVideo .Site.Params.heroImage }}text-white/90{{ else }}text-gray-600{{ end }}">
+        {{ .Site.Params.subheadline | default "Une proposition de valeur claire et concise" }}
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="{{ .Site.Params.ctaUrl | default "#signup" }}"
+           class="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-white bg-primary rounded-lg hover:bg-primary/90 transition-all transform hover:scale-105 shadow-lg">
+          {{ .Site.Params.ctaText | default "Commencer Maintenant" }}
+          <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+          </svg>
+        </a>
+        {{ if .Site.Params.secondaryCtaText }}
+        <a href="{{ .Site.Params.secondaryCtaUrl | default "#features" }}"
+           class="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold {{ if or .Site.Params.heroVideo .Site.Params.heroImage }}text-white border-white{{ else }}text-primary border-primary{{ end }} border-2 rounded-lg hover:bg-white/10 transition-all">
+          {{ .Site.Params.secondaryCtaText }}
+        </a>
+        {{ end }}
+      </div>
+    </div>
+
+    {{ else if eq $layoutStyle "hero-left" }}
+    <!-- Left-aligned Layout -->
+    <div class="max-w-2xl">
+      <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 {{ if or .Site.Params.heroVideo .Site.Params.heroImage }}text-white{{ end }}">
+        {{ .Site.Params.headline | default "Votre Titre Accrocheur" }}
+      </h1>
+      <p class="text-xl sm:text-2xl mb-8 {{ if or .Site.Params.heroVideo .Site.Params.heroImage }}text-white/90{{ else }}text-gray-600{{ end }}">
+        {{ .Site.Params.subheadline | default "Une proposition de valeur claire et concise" }}
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4">
+        <a href="{{ .Site.Params.ctaUrl | default "#signup" }}"
+           class="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-white bg-primary rounded-lg hover:bg-primary/90 transition-all transform hover:scale-105 shadow-lg">
+          {{ .Site.Params.ctaText | default "Commencer Maintenant" }}
+        </a>
+      </div>
+    </div>
+
+    {{ else if eq $layoutStyle "hero-split" }}
+    <!-- Split Layout -->
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <h1 class="font-heading text-4xl sm:text-5xl font-bold mb-6">
+          {{ .Site.Params.headline | default "Votre Titre Accrocheur" }}
+        </h1>
+        <p class="text-xl mb-8 text-gray-600">
+          {{ .Site.Params.subheadline | default "Une proposition de valeur claire et concise" }}
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="{{ .Site.Params.ctaUrl | default "#signup" }}"
+             class="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-white bg-primary rounded-lg hover:bg-primary/90 transition-all transform hover:scale-105 shadow-lg">
+            {{ .Site.Params.ctaText | default "Commencer Maintenant" }}
+          </a>
+        </div>
+      </div>
+      <div class="relative">
+        {{ if .Site.Params.heroImage }}
+        <img src="{{ .Site.Params.heroImage }}" alt="Hero" class="rounded-2xl shadow-2xl">
+        {{ else }}
+        <div class="aspect-video bg-gradient-to-br from-primary to-secondary rounded-2xl shadow-2xl flex items-center justify-center">
+          <span class="text-white text-lg">Votre Image Ici</span>
+        </div>
+        {{ end }}
+      </div>
+    </div>
+    {{ end }}
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+    <svg class="w-6 h-6 {{ if or .Site.Params.heroVideo .Site.Params.heroImage }}text-white{{ else }}text-gray-400{{ end }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+    </svg>
+  </div>
+</section>
