@@ -1,0 +1,40 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model CommuneStats {
+  id               Int      @id @default(autoincrement())
+  codeIns          String   @unique
+  nom              String
+  province         String
+  totalCertificats Int
+  pctLabelA        Float    @default(0)
+  pctLabelB        Float    @default(0)
+  pctLabelC        Float    @default(0)
+  pctLabelD        Float    @default(0)
+  pctLabelE        Float    @default(0)
+  pctLabelF        Float    @default(0)
+  pctLabelG        Float    @default(0)
+  eSpecMoyen       Float
+  scorePotentiel   Float
+  potentielLabel   String
+  statsParType     String?
+  updatedAt        DateTime @updatedAt
+
+  @@index([province])
+  @@index([scorePotentiel(sort: Desc)])
+}
+
+model Subscriber {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
