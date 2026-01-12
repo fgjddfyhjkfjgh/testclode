@@ -1,0 +1,68 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Building {
+  id              String   @id @default(cuid())
+  address         String
+  postalCode      String
+  municipality    String
+  region          String   // flanders | wallonia | brussels
+  latitude        Float
+  longitude       Float
+  buildingYear    Int?
+  surface         Float?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  pebCertificates PEBCertificate[]
+  primeCalculations PrimeCalculation[]
+
+  @@index([postalCode])
+  @@index([region])
+}
+
+model PEBCertificate {
+  id              String   @id @default(cuid())
+  buildingId      String
+  building        Building @relation(fields: [buildingId], references: [id])
+  label           String   // A | B | C | D | E | F | G
+  score           Float    // kWh/m².year
+  validFrom       DateTime
+  validUntil      DateTime
+  certificateRef  String   @unique
+  createdAt       DateTime @default(now())
+
+  @@index([buildingId])
+  @@index([label])
+}
+
+model PrimeCalculation {
+  id              String   @id @default(cuid())
+  buildingId      String
+  building        Building @relation(fields: [buildingId], references: [id])
+  region          String   // flanders | wallonia | brussels
+  workType        String   // insulation_roof | windows | etc.
+  surface         Float?
+  incomeCategory  String   // low | medium | high
+  currentPEB      String?
+  targetPEB       String?
+
+  // Results
+  totalAmount     Float
+  basePrime       Float
+  incomeBonus     Float
+  pebBonus        Float
+  eligible        Boolean
+  requirements    String   // JSON array of strings
+
+  calculatedAt    DateTime @default(now())
+
+  @@index([buildingId])
+  @@index([region])
+}
