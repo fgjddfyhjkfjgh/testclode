@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obligations Renovation Energetique Belgique | Par Region</title>
+    <meta name="description" content="Decouvrez les obligations de renovation energetique en Belgique par region: Flandre, Bruxelles, Wallonie. Calendrier, labels PEB, sanctions.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --ocean-dark: #0a3d62;
+            --ocean-medium: #1e6f9f;
+            --ocean-light: #74b9ff;
+            --sand: #f5e6d3;
+            --sunset-orange: #e17055;
+            --white: #ffffff;
+            --text-dark: #2d3436;
+            --success-green: #27ae60;
+            --warning-yellow: #f39c12;
+            --danger-red: #e74c3c;
+            --flanders-color: #ffcd00;
+            --brussels-color: #0055a4;
+            --wallonia-color: #c8102e;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--ocean-dark);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--ocean-medium);
+        }
+
+        .nav-cta {
+            background: var(--ocean-dark);
+            color: var(--white) !important;
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+        }
+
+        .nav-cta:hover {
+            background: var(--ocean-medium);
+            color: var(--white) !important;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 60vh;
+            background: linear-gradient(135deg, var(--ocean-dark) 0%, var(--ocean-medium) 50%, var(--ocean-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 8rem 5% 4rem;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23f5e6d3' fill-opacity='1' d='M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E") no-repeat bottom;
+            background-size: cover;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .last-updated {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 1rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--sunset-orange);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #d63031;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+            margin-left: 1rem;
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--ocean-dark);
+        }
+
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--ocean-dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: var(--text-dark);
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Region Detector Section */
+        .detector {
+            padding: 4rem 5%;
+            background: var(--sand);
+        }
+
+        .detector-box {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .detector-box h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--ocean-dark);
+            margin-bottom: 1rem;
+        }
+
+        .detector-box p {
+            color: var(--text-dark);
+            opacity: 0.8;
+            margin-bottom: 2rem;
+        }
+
+        .postal-input-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .postal-input-group input {
+            padding: 1rem 1.5rem;
+            font-size: 1.1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            width: 200px;
+            text-align: center;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .postal-input-group input:focus {
+            outline: none;
+            border-color: var(--ocean-medium);
+        }
+
+        .postal-input-group button {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            background: var(--ocean-dark);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .postal-input-group button:hover {
+            background: var(--ocean-medium);
+            transform: translateY(-2px);
+        }
+
+        .region-result {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            border-radius: 15px;
+            display: none;
+        }
+
+        .region-result.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .region-result.flanders {
+            background: linear-gradient(135deg, rgba(255, 205, 0, 0.1), rgba(255, 205, 0, 0.2));
+            border: 2px solid var(--flanders-color);
+        }
+
+        .region-result.brussels {
+            background: linear-gradient(135deg, rgba(0, 85, 164, 0.1), rgba(0, 85, 164, 0.2));
+            border: 2px solid var(--brussels-color);
+        }
+
+        .region-result.wallonia {
+            background: linear-gradient(135deg, rgba(200, 16, 46, 0.1), rgba(200, 16, 46, 0.2));
+            border: 2px solid var(--wallonia-color);
+        }
+
+        .region-result h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .region-result p {
+            margin-bottom: 1rem;
+        }
+
+        .region-result .btn {
+            padding: 0.7rem 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Quick Navigation Tabs */
+        .region-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .region-tab {
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: var(--text-dark);
+            background: var(--white);
+            border: 2px solid transparent;
+        }
+
+        .region-tab:hover {
+            transform: translateY(-2px);
+        }
+
+        .region-tab.flanders-tab {
+            border-color: var(--flanders-color);
+        }
+
+        .region-tab.flanders-tab:hover {
+            background: var(--flanders-color);
+            color: var(--text-dark);
+        }
+
+        .region-tab.brussels-tab {
+            border-color: var(--brussels-color);
+        }
+
+        .region-tab.brussels-tab:hover {
+            background: var(--brussels-color);
+            color: var(--white);
+        }
+
+        .region-tab.wallonia-tab {
+            border-color: var(--wallonia-color);
+        }
+
+        .region-tab.wallonia-tab:hover {
+            background: var(--wallonia-color);
+            color: var(--white);
+        }
+
+        /* Region Sections */
+        .region-section {
+            padding: 5rem 5%;
+        }
+
+        .region-section:nth-child(odd) {
+            background: var(--white);
+        }
+
+        .region-section:nth-child(even) {
+            background: var(--sand);
+        }
+
+        .region-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .region-flag {
+            width: 50px;
+            height: 35px;
+            border-radius: 5px;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .region-flag.flanders {
+            background: var(--flanders-color);
+            position: relative;
+        }
+
+        .region-flag.flanders::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 35'%3E%3Crect fill='%23ffcd00' width='50' height='35'/%3E%3Cpath fill='%23000' d='M25 17.5l-8-6v12z M25 17.5l8-6v12z'/%3E%3C/svg%3E") center/cover;
+        }
+
+        .region-flag.brussels {
+            background: linear-gradient(to bottom, var(--brussels-color) 33%, var(--white) 33%, var(--white) 66%, var(--brussels-color) 66%);
+        }
+
+        .region-flag.wallonia {
+            background: var(--wallonia-color);
+        }
+
+        .region-flag.wallonia::after {
+            content: '';
+            display: block;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 35'%3E%3Crect fill='%23c8102e' width='50' height='35'/%3E%3Ccircle fill='%23ffcd00' cx='25' cy='17.5' r='8'/%3E%3C/svg%3E") center/cover;
+        }
+
+        /* Obligation Cards */
+        .obligations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .obligation-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .obligation-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .obligation-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .obligation-card.urgent::before {
+            background: var(--danger-red);
+        }
+
+        .obligation-card.warning::before {
+            background: var(--warning-yellow);
+        }
+
+        .obligation-card.future::before {
+            background: var(--success-green);
+        }
+
+        .obligation-card.active::before {
+            background: var(--ocean-medium);
+        }
+
+        .obligation-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .obligation-date {
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .obligation-card.urgent .obligation-date {
+            background: rgba(231, 76, 60, 0.1);
+            color: var(--danger-red);
+        }
+
+        .obligation-card.warning .obligation-date {
+            background: rgba(243, 156, 18, 0.1);
+            color: var(--warning-yellow);
+        }
+
+        .obligation-card.future .obligation-date {
+            background: rgba(39, 174, 96, 0.1);
+            color: var(--success-green);
+        }
+
+        .obligation-card.active .obligation-date {
+            background: rgba(30, 111, 159, 0.1);
+            color: var(--ocean-medium);
+        }
+
+        .obligation-card h3 {
+            font-size: 1.2rem;
+            color: var(--ocean-dark);
+            margin-bottom: 0.8rem;
+            flex: 1;
+            padding-right: 1rem;
+        }
+
+        .obligation-card p {
+            color: var(--text-dark);
+            opacity: 0.85;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .affected-labels {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .label-badge {
+            padding: 0.3rem 0.7rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .label-badge.label-e { background: #ffeaa7; color: #b38f00; }
+        .label-badge.label-f { background: #fab1a0; color: #b33000; }
+        .label-badge.label-g { background: #ff7675; color: #a00000; }
+        .label-badge.label-d { background: #fdcb6e; color: #8b6914; }
+
+        .property-types {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .property-type {
+            font-size: 0.8rem;
+            color: var(--ocean-medium);
+            background: rgba(30, 111, 159, 0.1);
+            padding: 0.3rem 0.7rem;
+            border-radius: 15px;
+        }
+
+        .penalty-info {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 0.8rem;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            color: var(--danger-red);
+            margin-bottom: 1rem;
+        }
+
+        .source-link {
+            font-size: 0.85rem;
+            color: var(--ocean-medium);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .source-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Timeline Section */
+        .timeline-section {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, var(--ocean-dark) 0%, var(--ocean-medium) 100%);
+            color: var(--white);
+        }
+
+        .timeline-section .section-title h2 {
+            color: var(--white);
+        }
+
+        .timeline-section .section-title p {
+            color: var(--white);
+            opacity: 0.9;
+        }
+
+        .timeline-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            text-align: right;
+            margin-right: 3rem;
+            margin-left: 0;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: 3rem;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--white);
+            border: 4px solid var(--sunset-orange);
+            z-index: 1;
+        }
+
+        .timeline-dot.past {
+            background: var(--success-green);
+            border-color: var(--success-green);
+        }
+
+        .timeline-dot.current {
+            background: var(--sunset-orange);
+            border-color: var(--sunset-orange);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(225, 112, 85, 0.7); }
+            50% { box-shadow: 0 0 0 10px rgba(225, 112, 85, 0); }
+        }
+
+        .timeline-content {
+            flex: 1;
+            max-width: calc(50% - 40px);
+        }
+
+        .timeline-year {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--sunset-orange);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-event {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .timeline-event h4 {
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-event p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .timeline-region-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .timeline-region-badge.flanders {
+            background: var(--flanders-color);
+            color: #000;
+        }
+
+        .timeline-region-badge.brussels {
+            background: var(--brussels-color);
+            color: var(--white);
+        }
+
+        .timeline-region-badge.wallonia {
+            background: var(--wallonia-color);
+            color: var(--white);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 5rem 5%;
+            background: var(--sand);
+            text-align: center;
+        }
+
+        .cta-box {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .cta-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--ocean-dark);
+            margin-bottom: 1rem;
+        }
+
+        .cta-box p {
+            color: var(--text-dark);
+            opacity: 0.8;
+            margin-bottom: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--ocean-dark);
+            color: var(--white);
+            padding: 3rem 5% 1.5rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        .disclaimer {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            font-size: 0.85rem;
+            opacity: 0.8;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--ocean-dark);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .btn {
+                display: block;
+                margin: 0.5rem 0;
+            }
+
+            .btn-secondary {
+                margin-left: 0;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1rem;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .timeline-line {
+                left: 20px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(odd) {
+                flex-direction: column;
+                align-items: flex-start;
+                padding-left: 50px;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+
+            .timeline-content,
+            .timeline-item:nth-child(odd) .timeline-content {
+                max-width: 100%;
+                margin: 0;
+                text-align: left;
+                margin-left: 0 !important;
+                margin-right: 0 !important;
+            }
+
+            .postal-input-group {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .postal-input-group input {
+                width: 100%;
+                max-width: 250px;
+            }
+
+            .region-tabs {
+                gap: 0.5rem;
+            }
+
+            .region-tab {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .obligations-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="logo">RenoGuide.be</a>
+        <ul class="nav-links">
+            <li><a href="#detector">Ma Region</a></li>
+            <li><a href="#flanders">Flandre</a></li>
+            <li><a href="#brussels">Bruxelles</a></li>
+            <li><a href="#wallonia">Wallonie</a></li>
+            <li><a href="#timeline">Calendrier</a></li>
+            <li><a href="#cta" class="nav-cta">Calculer mes primes</a></li>
+        </ul>
+        <button class="mobile-menu-btn" onclick="toggleMenu()">&#9776;</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Obligations de Renovation Energetique en Belgique</h1>
+            <p>Chaque region belge a ses propres regles en matiere de renovation energetique. Decouvrez les obligations qui s'appliquent a votre bien selon sa localisation: labels PEB minimums, echeances, et sanctions.</p>
+            <a href="#detector" class="btn btn-primary">Trouver ma region</a>
+            <a href="#timeline" class="btn btn-secondary">Voir le calendrier</a>
+            <p class="last-updated">Derniere mise a jour: Janvier 2026</p>
+        </div>
+    </section>
+
+    <!-- Region Detector Section -->
+    <section class="detector" id="detector">
+        <div class="detector-box">
+            <h3>Detectez votre region</h3>
+            <p>Entrez votre code postal pour decouvrir automatiquement les obligations applicables a votre bien.</p>
+            <div class="postal-input-group">
+                <input type="text" id="postal-code" placeholder="Ex: 1000" maxlength="4" pattern="[0-9]{4}">
+                <button onclick="detectRegion()">Detecter</button>
+            </div>
+            <div id="region-result" class="region-result"></div>
+            <div class="region-tabs">
+                <a href="#flanders" class="region-tab flanders-tab">Flandre</a>
+                <a href="#brussels" class="region-tab brussels-tab">Bruxelles</a>
+                <a href="#wallonia" class="region-tab wallonia-tab">Wallonie</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flanders Section -->
+    <section class="region-section" id="flanders">
+        <div class="section-title">
+            <div class="region-header">
+                <div class="region-flag flanders"></div>
+                <h2>Flandre (Vlaanderen)</h2>
+            </div>
+            <p>La Flandre impose des labels PEB minimums stricts pour les acquereurs et les bailleurs.</p>
+        </div>
+        <div class="obligations-grid">
+            <div class="obligation-card active">
+                <div class="obligation-header">
+                    <h3>Label D minimum pour les acquereurs</h3>
+                    <span class="obligation-date">Depuis 2023</span>
+                </div>
+                <p>Tout acquereur d'un bien avec un label E ou F doit atteindre au minimum le label D dans les 5 ans suivant l'acte authentique.</p>
+                <div class="affected-labels">
+                    <span class="label-badge label-e">Label E</span>
+                    <span class="label-badge label-f">Label F</span>
+                </div>
+                <div class="property-types">
+                    <span class="property-type">Residentiel</span>
+                    <span class="property-type">Achat</span>
+                </div>
+                <div class="penalty-info">
+                    Amende jusqu'a 5.000 EUR en cas de non-conformite
+                </div>
+                <a href="https://www.energiesparen.be/label-plicht" class="source-link" target="_blank" rel="noopener">Source officielle &#8599;</a>
+            </div>
+
+            <div class="obligation-card warning">
+                <div class="obligation-header">
+                    <h3>Label D minimum pour la location</h3>
+                    <span class="obligation-date">2030</span>
+                </div>
+                <p>Tous les logements locatifs devront avoir au minimum un label D pour pouvoir etre mis en location.</p>
+                <div class="affected-labels">
+                    <span class="label-badge label-e">Label E</span>
+                    <span class="label-badge label-f">Label F</span>
+                    <span class="label-badge label-g">Label G</span>
+                </div>
+                <div class="property-types">
+                    <span class="property-type">Location</span>
+                </div>
+                <a href="https://www.energiesparen.be/verhuurverplichtingen" class="source-link" target="_blank" rel="noopener">Source officielle &#8599;</a>
+            </div>
+
+            <div class="obligation-card future">
+                <div class="obligation-header">
+                    <h3>Label C minimum (location)</h3>
+                    <span class="obligation-date">2035</span>
+                </div>
+                <p>Les exigences seront renforcees: label C minimum obligatoire pour tous les logements locatifs.</p>
+                <div class="affected-labels">
+                    <span class="label-badge label-d">Label D</span>
+                    <span class="label-badge label-e">Label E</span>
+                    <span class="label-badge label-f">Label F</span>
+                </div>
+                <div class="property-types">
+                    <span class="property-type">Location</span>
+                </div>
+                <a href="https://www.energiesparen.be/verhuurverplichtingen" class="source-link" target="_blank" rel="noopener">Source officielle &#8599;</a>
+            </div>
+
+            <div class="obligation-card future">
+                <div class="obligation-header">
+                    <h3>Objectif label A</h3>
+                    <span class="obligation-date">2050</span>
+                </div>
+                <p>Objectif a long terme: tous les batiments residentiels devront atteindre le label A ou equivalent.</p>
+                <div class="property-types">
+                    <span class="property-type">Tous les batiments</span>
+                </div>
+                <a href="https://www.energiesparen.be/renovatiepact" class="source-link" target="_blank" rel="noopener">Source officielle &#8599;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brussels Section -->
+    <section class="region-section" id="brussels">
+        <div class="section-title">
+            <div class="region-header">
+                <div class="region-flag brussels"></div>
+                <h2>Bruxelles-Capitale</h2>
+            </div>
+            <p>Bruxelles vise la neutralite carbone en 2050 avec un calendrier progressif d'interdictions.</p>
+        </div>
+        <div class="obligations-grid">
+            <div class="obligation-card active">
+                <div class="obligation-header">
+                    <h3>Interdiction chaudieres gaz (neuf)</h3>
+                    <span class="obligation-date">Depuis 2025</span>
+                </div>
+                <p>Plus aucune nouvelle chaudiere au gaz ne peut etre installee dans les constructions neuves et les renovations majeures.</p>
+                <div class="property-types">
+                    <span class="property-type">Construction neuve</span>
+                    <span class="property-type">Renovation majeure</span>
+                </div>
+                <a href="https://environnement.brussels/thematiques/batiment-et-energie" class="source-link" target="_blank" rel="noopener">Source officielle &#8599;</a>
+            </div>
+
+            <div class="obligation-card warning">
+                <div class="obligation-header">
+                    <h3>Labels F et G interdits (location)</h3>
+                    <span class="obligation-date">2033</span>
+                </div>
+                <p>Les logements avec un label PEB F ou G ne pourront plus etre mis en location. Les proprietaires doivent renover pour atteindre au minimum le label E.</p>
+                <div class="affected-labels">
+                    <span class="label-badge label-f">Label F</span>
+                    <span class="label-badge label-g">Label G</span>
+                </div>
+                <div class="property-types">
+                    <span class="property-type">Location</span>
+                </div>
+                <a href="https://environnement.brussels/thematiques/batiment-et-energie/les-obligations-peb" class="source-link" target="_blank" rel="noopener">Source officielle &#8599;</a>
+            </div>
+
+            <div class="obligation-card future">
+                <div class="obligation-header">
+                    <h3>Labels E et D interdits (location)</h3>
+                    <span class="obligation-date">2045</span>
+                </div>
+                <p>Renforcement des exigences: les labels E et D seront egalement interdits a la location. Minimum label C requis.</p>
+                <div class="affected-labels">
+                    <span class="label-badge label-d">Label D</span>
+                    <span class="label-badge label-e">Label E</span>
+                </div>
+                <div class="property-types">
+                    <span class="property-type">Location</span>
+                </div>
+                <a href="https://environnement.brussels/thematiques/batiment-et-energie/les-obligations-peb" class="source-link" target="_blank" rel="noopener">Source officielle &#8599;</a>
+            </div>
+
+            <div class="obligation-card future">
+                <div class="obligation-header">
+                    <h3>Neutralite carbone</h3>
+                    <span class="obligation-date">2050</span>
+                </div>
+                <p>Objectif de neutralite carbone pour l'ensemble du parc immobilier bruxellois. Tous les batiments devront etre hautement performants.</p>
+                <div class="property-types">
+                    <span class="property-type">Tous les batiments</span>
+                </div>
+                <a href="https://environnement.brussels/thematiques/air-climat/laction-de-la-region" class="source-link" target="_blank" rel="noopener">Source officielle &#8599;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wallonia Section -->
+    <section class="region-section" id="wallonia">
+        <div class="section-title">
+            <div class="region-header">
+                <div class="region-flag wallonia"></div>
+                <h2>Wallonie</h2>
+            </div>
+            <p>La Wallonie prepare un calendrier de labels minimums similaire a la Flandre.</p>
+        </div>
+        <div class="obligations-grid">
+            <div class="obligation-card warning">
+                <div class="obligation-header">
+                    <h3>Interdiction remplacement mazout par mazout</h3>
+                    <span class="obligation-date">2026</span>
+                </div>
+                <p>Il ne sera plus possible de remplacer une chaudiere mazout par une autre chaudiere mazout. Obligation de passer a une energie alternative.</p>
+                <div class="property-types">
+                    <span class="property-type">Tous les batiments</span>
+                    <span class="property-type">Chauffage mazout</span>
+                </div>
+                <a href="https://energie.wallonie.be/fr/chauffage.html" class="source-link" target="_blank" rel="noopener">Source officielle &#8599;</a>
+            </div>
+
+            <div class="obligation-card warning">
+                <div class="obligation-header">
+                    <h3>PEB obligatoire pour la location</h3>
+                    <span class="obligation-date">2028</span>
+                </div>
+                <p>Un certificat PEB sera obligatoire pour tous les logements mis en location, y compris ceux qui en etaient auparavant dispenses.</p>
+                <div class="property-types">
+                    <span class="property-type">Location</span>
+                </div>
+                <a href="https://energie.wallonie.be/fr/peb.html" class="source-link" target="_blank" rel="noopener">Source officielle &#8599;</a>
+            </div>
+
+            <div class="obligation-card future">
+                <div class="obligation-header">
+                    <h3>Labels minimums (en preparation)</h3>
+                    <span class="obligation-date">A venir</span>
+                </div>
+                <p>Un calendrier de labels PEB minimums similaire a celui de la Flandre est en cours d'elaboration. Les details seront communiques prochainement.</p>
+                <div class="property-types">
+                    <span class="property-type">Residentiel</span>
+                    <span class="property-type">Location</span>
+                </div>
+                <a href="https://energie.wallonie.be/fr/strategie-wallonne-de-renovation.html" class="source-link" target="_blank" rel="noopener">Source officielle &#8599;</a>
+            </div>
+
+            <div class="obligation-card future">
+                <div class="obligation-header">
+                    <h3>Objectif 2050</h3>
+                    <span class="obligation-date">2050</span>
+                </div>
+                <p>La Wallonie vise egalement la neutralite carbone et des batiments hautement performants d'ici 2050, en ligne avec les objectifs europeens.</p>
+                <div class="property-types">
+                    <span class="property-type">Tous les batiments</span>
+                </div>
+                <a href="https://energie.wallonie.be/fr/strategie-wallonne-de-renovation.html" class="source-link" target="_blank" rel="noopener">Source officielle &#8599;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section" id="timeline">
+        <div class="section-title">
+            <h2>Calendrier des Echeances</h2>
+            <p>Vue chronologique des principales obligations a venir en Belgique</p>
+        </div>
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot past"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2023</div>
+                    <div class="timeline-event">
+                        <span class="timeline-region-badge flanders">Flandre</span>
+                        <h4>Label D obligatoire (achat)</h4>
+                        <p>Les acquereurs de biens E/F doivent atteindre le label D en 5 ans</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot past"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2025</div>
+                    <div class="timeline-event">
+                        <span class="timeline-region-badge brussels">Bruxelles</span>
+                        <h4>Fin des chaudieres gaz (neuf)</h4>
+                        <p>Interdiction dans les nouvelles constructions et renovations majeures</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot current"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2026</div>
+                    <div class="timeline-event">
+                        <span class="timeline-region-badge wallonia">Wallonie</span>
+                        <h4>Fin du mazout</h4>
+                        <p>Interdiction de remplacer une chaudiere mazout par du mazout</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2028</div>
+                    <div class="timeline-event">
+                        <span class="timeline-region-badge wallonia">Wallonie</span>
+                        <h4>PEB obligatoire (location)</h4>
+                        <p>Certificat PEB requis pour tous les logements locatifs</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2030</div>
+                    <div class="timeline-event">
+                        <span class="timeline-region-badge flanders">Flandre</span>
+                        <h4>Label D minimum (location)</h4>
+                        <p>Tous les logements locatifs doivent avoir au minimum un label D</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2033</div>
+                    <div class="timeline-event">
+                        <span class="timeline-region-badge brussels">Bruxelles</span>
+                        <h4>Labels F/G interdits</h4>
+                        <p>Interdiction de louer les logements avec label F ou G</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2035</div>
+                    <div class="timeline-event">
+                        <span class="timeline-region-badge flanders">Flandre</span>
+                        <h4>Label C minimum (location)</h4>
+                        <p>Renforcement: label C requis pour tous les logements locatifs</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2045</div>
+                    <div class="timeline-event">
+                        <span class="timeline-region-badge brussels">Bruxelles</span>
+                        <h4>Labels D/E interdits</h4>
+                        <p>Interdiction de louer les logements avec label D ou E</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2050</div>
+                    <div class="timeline-event">
+                        <span class="timeline-region-badge flanders">Flandre</span>
+                        <span class="timeline-region-badge brussels">Bruxelles</span>
+                        <span class="timeline-region-badge wallonia">Wallonie</span>
+                        <h4>Neutralite carbone</h4>
+                        <p>Objectif commun: parc immobilier neutre en carbone</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="cta">
+        <div class="cta-box">
+            <h2>Pret a renover?</h2>
+            <p>Maintenant que vous connaissez vos obligations, decouvrez les primes auxquelles vous avez droit pour financer vos travaux de renovation energetique.</p>
+            <a href="#" class="btn btn-primary">Calculer mes primes</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="disclaimer">
+            Les informations presentees sur cette page sont fournies a titre indicatif et ne constituent pas un avis juridique. Les reglementations evoluent regulierement. Consultez toujours les sources officielles pour les informations les plus recentes.
+        </div>
+        <div class="footer-content">
+            <div class="footer-logo">RenoGuide.be</div>
+            <ul class="footer-links">
+                <li><a href="#flanders">Flandre</a></li>
+                <li><a href="#brussels">Bruxelles</a></li>
+                <li><a href="#wallonia">Wallonie</a></li>
+                <li><a href="#timeline">Calendrier</a></li>
+            </ul>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 RenoGuide.be - Guide de la renovation energetique en Belgique</p>
+        </div>
+    </footer>
+
+    <script>
+        // Belgian postal code to region mapping
+        const postalCodeRanges = {
+            // Brussels Capital Region: 1000-1299
+            brussels: {
+                ranges: [[1000, 1299]],
+                name: 'Bruxelles-Capitale',
+                nameNl: 'Brussels Hoofdstedelijk Gewest',
+                description: 'Votre bien est situe en Region de Bruxelles-Capitale.',
+                anchor: '#brussels'
+            },
+            // Wallonia: 1300-1499 (Walloon Brabant), 4000-7999 (main Wallonia)
+            wallonia: {
+                ranges: [[1300, 1499], [4000, 4999], [5000, 5999], [6000, 6999], [7000, 7999]],
+                name: 'Wallonie',
+                nameNl: 'Wallonie',
+                description: 'Votre bien est situe en Region wallonne.',
+                anchor: '#wallonia'
+            },
+            // Flanders: 1500-3999, 8000-9999
+            flanders: {
+                ranges: [[1500, 1999], [2000, 2999], [3000, 3999], [8000, 8999], [9000, 9999]],
+                name: 'Flandre',
+                nameNl: 'Vlaanderen',
+                description: 'Votre bien est situe en Region flamande.',
+                anchor: '#flanders'
+            }
+        };
+
+        function getRegionFromPostalCode(postalCode) {
+            const code = parseInt(postalCode, 10);
+            if (isNaN(code) || code < 1000 || code > 9999) {
+                return null;
+            }
+
+            for (const [regionKey, regionData] of Object.entries(postalCodeRanges)) {
+                for (const [min, max] of regionData.ranges) {
+                    if (code >= min && code <= max) {
+                        return { key: regionKey, ...regionData };
+                    }
+                }
+            }
+            return null;
+        }
+
+        function detectRegion() {
+            const input = document.getElementById('postal-code');
+            const resultDiv = document.getElementById('region-result');
+            const postalCode = input.value.trim();
+
+            if (postalCode.length !== 4 || !/^\d{4}$/.test(postalCode)) {
+                resultDiv.className = 'region-result';
+                resultDiv.innerHTML = '<p style="color: var(--danger-red);">Veuillez entrer un code postal belge valide (4 chiffres).</p>';
+                resultDiv.classList.add('show');
+                return;
+            }
+
+            const region = getRegionFromPostalCode(postalCode);
+
+            if (region) {
+                resultDiv.className = `region-result ${region.key} show`;
+                resultDiv.innerHTML = `
+                    <h4>${region.name}</h4>
+                    <p>${region.description}</p>
+                    <a href="${region.anchor}" class="btn btn-primary">Voir les obligations</a>
+                `;
+            } else {
+                resultDiv.className = 'region-result show';
+                resultDiv.innerHTML = '<p style="color: var(--danger-red);">Code postal non reconnu. Verifiez votre saisie.</p>';
+            }
+        }
+
+        // Allow Enter key to trigger detection
+        document.getElementById('postal-code').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                detectRegion();
+            }
+        });
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('active');
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    document.querySelector('.nav-links').classList.remove('active');
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.15)';
+            } else {
+                nav.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+            }
+        });
+
+        // Regulations data structure (for potential future use with dynamic rendering)
+        const regulations = [
+            {
+                id: 'fl-label-d-2023',
+                region: 'flanders',
+                title: 'Label D minimum pour les acquereurs',
+                description: 'Tout acquereur d\'un bien avec un label E ou F doit atteindre au minimum le label D dans les 5 ans suivant l\'acte authentique.',
+                deadline: new Date('2023-01-01'),
+                affectedLabels: ['E', 'F'],
+                propertyTypes: ['residential', 'purchase'],
+                penalty: 'Amende jusqu\'a 5.000 EUR',
+                source: 'https://www.energiesparen.be/label-plicht'
+            },
+            {
+                id: 'fl-label-d-rental-2030',
+                region: 'flanders',
+                title: 'Label D minimum pour la location',
+                description: 'Tous les logements locatifs devront avoir au minimum un label D.',
+                deadline: new Date('2030-01-01'),
+                affectedLabels: ['E', 'F', 'G'],
+                propertyTypes: ['rental'],
+                source: 'https://www.energiesparen.be/verhuurverplichtingen'
+            },
+            {
+                id: 'bru-gas-ban-2025',
+                region: 'brussels',
+                title: 'Interdiction chaudieres gaz (neuf)',
+                description: 'Plus aucune nouvelle chaudiere au gaz dans les constructions neuves et renovations majeures.',
+                deadline: new Date('2025-01-01'),
+                propertyTypes: ['new_construction', 'major_renovation'],
+                source: 'https://environnement.brussels/thematiques/batiment-et-energie'
+            },
+            {
+                id: 'bru-fg-ban-2033',
+                region: 'brussels',
+                title: 'Labels F et G interdits (location)',
+                description: 'Les logements avec un label PEB F ou G ne pourront plus etre mis en location.',
+                deadline: new Date('2033-01-01'),
+                affectedLabels: ['F', 'G'],
+                propertyTypes: ['rental'],
+                source: 'https://environnement.brussels/thematiques/batiment-et-energie/les-obligations-peb'
+            },
+            {
+                id: 'wal-oil-ban-2026',
+                region: 'wallonia',
+                title: 'Interdiction remplacement mazout par mazout',
+                description: 'Il ne sera plus possible de remplacer une chaudiere mazout par une autre chaudiere mazout.',
+                deadline: new Date('2026-01-01'),
+                propertyTypes: ['all'],
+                source: 'https://energie.wallonie.be/fr/chauffage.html'
+            },
+            {
+                id: 'wal-peb-rental-2028',
+                region: 'wallonia',
+                title: 'PEB obligatoire pour la location',
+                description: 'Un certificat PEB sera obligatoire pour tous les logements mis en location.',
+                deadline: new Date('2028-01-01'),
+                propertyTypes: ['rental'],
+                source: 'https://energie.wallonie.be/fr/peb.html'
+            }
+        ];
+
+        // Utility function to calculate time remaining
+        function getTimeRemaining(deadline) {
+            const now = new Date();
+            const diff = deadline - now;
+
+            if (diff < 0) {
+                return { past: true, text: 'En vigueur' };
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const months = Math.floor(days / 30);
+            const years = Math.floor(days / 365);
+
+            if (years > 1) {
+                return { past: false, text: `Dans ${years} ans` };
+            } else if (months > 1) {
+                return { past: false, text: `Dans ${months} mois` };
+            } else {
+                return { past: false, text: `Dans ${days} jours` };
+            }
+        }
+    </script>
+</body>
+</html>
