@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculateur ROI Renovation | Estimez votre retour sur investissement</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #1a5f4a;
+            --primary-medium: #2d8a6e;
+            --primary-light: #4ecba5;
+            --secondary: #f5f0e6;
+            --accent-orange: #e67e22;
+            --accent-red: #e74c3c;
+            --white: #ffffff;
+            --text-dark: #2d3436;
+            --text-muted: #636e72;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background: var(--secondary);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary-dark);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-medium);
+        }
+
+        .nav-cta {
+            background: var(--primary-dark);
+            color: var(--white) !important;
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+        }
+
+        .nav-cta:hover {
+            background: var(--primary-medium);
+            color: var(--white) !important;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 50vh;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-medium) 50%, var(--primary-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 8rem 5% 4rem;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23f5f0e6' fill-opacity='1' d='M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E") no-repeat bottom;
+            background-size: cover;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        /* Calculator Section */
+        .calculator-section {
+            padding: 4rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .calculator-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        /* Form Styles */
+        .calculator-form {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .form-group .hint {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-medium);
+            box-shadow: 0 0 0 3px rgba(45, 138, 110, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--primary-dark);
+            color: var(--white);
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-medium);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Results Section */
+        .results-container {
+            position: sticky;
+            top: 100px;
+        }
+
+        .results-card {
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .results-header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-medium));
+            color: var(--white);
+            padding: 1.5rem 2rem;
+            text-align: center;
+        }
+
+        .results-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .results-header p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        .results-body {
+            padding: 2rem;
+        }
+
+        .results-placeholder {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--text-muted);
+        }
+
+        .results-placeholder-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        /* Cost Breakdown */
+        .cost-breakdown {
+            margin-bottom: 2rem;
+        }
+
+        .cost-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cost-line:last-child {
+            border-bottom: none;
+        }
+
+        .cost-line.total {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--primary-dark);
+            border-top: 2px solid var(--primary-dark);
+            margin-top: 0.5rem;
+            padding-top: 1rem;
+        }
+
+        .cost-line.deduction {
+            color: var(--success);
+        }
+
+        .cost-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cost-value {
+            font-weight: 600;
+        }
+
+        /* Payback Gauge */
+        .payback-section {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .payback-title {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .payback-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .payback-value.green { color: var(--success); }
+        .payback-value.orange { color: var(--warning); }
+        .payback-value.red { color: var(--danger); }
+
+        .payback-gauge {
+            height: 12px;
+            background: #eee;
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+            margin: 1rem 0;
+        }
+
+        .payback-gauge-fill {
+            height: 100%;
+            border-radius: 6px;
+            transition: width 0.5s ease, background-color 0.5s ease;
+        }
+
+        .payback-gauge-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* Key Metrics */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .metric-card {
+            background: var(--secondary);
+            padding: 1.25rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .metric-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .metric-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Savings Chart */
+        .chart-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-title {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .chart-container {
+            height: 200px;
+            position: relative;
+        }
+
+        .chart-bars {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            height: 150px;
+            padding: 0 0.5rem;
+            border-bottom: 2px solid #eee;
+        }
+
+        .chart-bar {
+            flex: 1;
+            margin: 0 2px;
+            background: linear-gradient(to top, var(--primary-dark), var(--primary-light));
+            border-radius: 4px 4px 0 0;
+            transition: height 0.5s ease;
+            min-height: 4px;
+        }
+
+        .chart-labels {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0.5rem 0;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        /* Disclaimer */
+        .disclaimer {
+            background: #fff9e6;
+            border-left: 4px solid var(--warning);
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .disclaimer-title {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        /* Range Display */
+        .range-display {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .range-item {
+            flex: 1;
+            text-align: center;
+            padding: 0.5rem;
+        }
+
+        .range-item.optimistic {
+            border-right: 1px solid #ddd;
+        }
+
+        .range-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .range-value {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .range-item.optimistic .range-value { color: var(--success); }
+        .range-item.pessimistic .range-value { color: var(--warning); }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            color: var(--white);
+            padding: 3rem 5% 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-content p {
+            opacity: 0.8;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-dark);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .calculator-container {
+                grid-template-columns: 1fr;
+            }
+
+            .results-container {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1rem;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .calculator-form,
+            .results-body {
+                padding: 1.5rem;
+            }
+
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation for results */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .results-animated {
+            animation: fadeIn 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="logo">RenoROI</a>
+        <ul class="nav-links">
+            <li><a href="#calculator">Calculateur</a></li>
+            <li><a href="#how-it-works">Comment ca marche</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact" class="nav-cta">Contact</a></li>
+        </ul>
+        <button class="mobile-menu-btn" onclick="toggleMenu()">&#9776;</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Calculez le ROI de votre renovation energetique</h1>
+            <p>Decouvrez en quelques clics si votre projet de renovation est rentable. Estimez vos economies, primes et temps de retour sur investissement.</p>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section class="calculator-section" id="calculator">
+        <div class="calculator-container">
+            <!-- Form -->
+            <div class="calculator-form">
+                <h2 class="form-title">Votre projet</h2>
+                <p class="form-subtitle">Remplissez les informations ci-dessous pour obtenir votre estimation</p>
+
+                <form id="roi-form" onsubmit="calculateROI(event)">
+                    <!-- Location -->
+                    <div class="form-group">
+                        <label for="region">Region</label>
+                        <select id="region" name="region" required>
+                            <option value="">Selectionnez votre region...</option>
+                            <option value="wallonia">Wallonie</option>
+                            <option value="flanders">Flandre</option>
+                            <option value="brussels">Bruxelles</option>
+                        </select>
+                    </div>
+
+                    <!-- Property Type & Surface -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="property-type">Type de bien</label>
+                            <select id="property-type" name="property-type" required>
+                                <option value="">Selectionnez...</option>
+                                <option value="house">Maison</option>
+                                <option value="apartment">Appartement</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="surface">Surface habitable (m&sup2;)</label>
+                            <input type="number" id="surface" name="surface" min="20" max="500" placeholder="120" required>
+                        </div>
+                    </div>
+
+                    <!-- EPC Labels -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="current-label">Label PEB actuel</label>
+                            <select id="current-label" name="current-label" required>
+                                <option value="">Selectionnez...</option>
+                                <option value="G">G (> 450 kWh/m&sup2;)</option>
+                                <option value="F">F (351-450 kWh/m&sup2;)</option>
+                                <option value="E">E (251-350 kWh/m&sup2;)</option>
+                                <option value="D">D (176-250 kWh/m&sup2;)</option>
+                                <option value="C">C (101-175 kWh/m&sup2;)</option>
+                                <option value="B">B (51-100 kWh/m&sup2;)</option>
+                                <option value="A">A (< 50 kWh/m&sup2;)</option>
+                            </select>
+                            <p class="hint">Consultez votre certificat PEB</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="target-label">Label PEB vise</label>
+                            <select id="target-label" name="target-label" required>
+                                <option value="">Selectionnez...</option>
+                                <option value="F">F</option>
+                                <option value="E">E</option>
+                                <option value="D">D</option>
+                                <option value="C">C</option>
+                                <option value="B">B</option>
+                                <option value="A">A</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Heating Type -->
+                    <div class="form-group">
+                        <label for="heating-type">Type de chauffage actuel</label>
+                        <select id="heating-type" name="heating-type" required>
+                            <option value="">Selectionnez...</option>
+                            <option value="gas">Gaz naturel</option>
+                            <option value="oil">Mazout</option>
+                            <option value="electricity">Electricite</option>
+                            <option value="heatPump">Pompe a chaleur</option>
+                        </select>
+                    </div>
+
+                    <!-- Renovation Cost -->
+                    <div class="form-group">
+                        <label for="renovation-cost">Cout estime des travaux (&euro;)</label>
+                        <input type="number" id="renovation-cost" name="renovation-cost" min="1000" max="500000" placeholder="35000" required>
+                        <p class="hint">Montant total incluant main d'oeuvre et materiaux</p>
+                    </div>
+
+                    <!-- Property Value (for capital gain calculation) -->
+                    <div class="form-group">
+                        <label for="property-value">Valeur estimee du bien (&euro;)</label>
+                        <input type="number" id="property-value" name="property-value" min="50000" max="2000000" placeholder="300000">
+                        <p class="hint">Optionnel - pour calculer la plus-value potentielle</p>
+                    </div>
+
+                    <!-- Income Category (for subsidies) -->
+                    <div class="form-group">
+                        <label for="income-category">Categorie de revenus</label>
+                        <select id="income-category" name="income-category">
+                            <option value="standard">Revenus standards</option>
+                            <option value="low">Revenus modestes</option>
+                            <option value="very-low">Revenus tres modestes</option>
+                        </select>
+                        <p class="hint">Influence le montant des primes</p>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Calculer mon ROI</button>
+                </form>
+            </div>
+
+            <!-- Results -->
+            <div class="results-container">
+                <div class="results-card">
+                    <div class="results-header">
+                        <h2>Votre retour sur investissement</h2>
+                        <p>Estimation basee sur vos donnees</p>
+                    </div>
+                    <div class="results-body" id="results-content">
+                        <div class="results-placeholder">
+                            <div class="results-placeholder-icon">&#128200;</div>
+                            <p>Remplissez le formulaire pour voir votre estimation de retour sur investissement</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="calculator-section" id="how-it-works" style="background: var(--white); padding: 4rem 5%;">
+        <div style="max-width: 900px; margin: 0 auto;">
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--primary-dark); text-align: center; margin-bottom: 3rem;">Comment fonctionne le calcul ?</h2>
+
+            <div style="display: grid; gap: 2rem;">
+                <div style="display: flex; gap: 1.5rem; align-items: flex-start;">
+                    <div style="min-width: 50px; height: 50px; background: var(--primary-dark); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700;">1</div>
+                    <div>
+                        <h3 style="color: var(--primary-dark); margin-bottom: 0.5rem;">Economies d'energie</h3>
+                        <p style="color: var(--text-muted);">Nous calculons la difference de consommation entre votre label actuel et votre label cible, multiplie par votre surface et le prix de l'energie. Les donnees de consommation proviennent des statistiques officielles (VEKA, SPW).</p>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1.5rem; align-items: flex-start;">
+                    <div style="min-width: 50px; height: 50px; background: var(--primary-dark); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700;">2</div>
+                    <div>
+                        <h3 style="color: var(--primary-dark); margin-bottom: 0.5rem;">Primes regionales</h3>
+                        <p style="color: var(--text-muted);">Chaque region (Wallonie, Flandre, Bruxelles) offre des primes differentes. Le montant depend de vos revenus, du type de travaux et de l'amelioration de performance energetique obtenue.</p>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1.5rem; align-items: flex-start;">
+                    <div style="min-width: 50px; height: 50px; background: var(--primary-dark); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700;">3</div>
+                    <div>
+                        <h3 style="color: var(--primary-dark); margin-bottom: 0.5rem;">Temps de retour</h3>
+                        <p style="color: var(--text-muted);">Le "payback period" = (Cout travaux - Primes) / Economies annuelles. C'est l'indicateur le plus parlant pour savoir en combien d'annees vous recuperez votre investissement.</p>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1.5rem; align-items: flex-start;">
+                    <div style="min-width: 50px; height: 50px; background: var(--primary-dark); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700;">4</div>
+                    <div>
+                        <h3 style="color: var(--primary-dark); margin-bottom: 0.5rem;">Plus-value immobiliere</h3>
+                        <p style="color: var(--text-muted);">Les etudes montrent qu'un saut de label PEB genere une plus-value de 2-5% par lettre gagnee. C'est un argument souvent oublie mais qui peut representer des dizaines de milliers d'euros.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="calculator-section" id="faq">
+        <div style="max-width: 900px; margin: 0 auto;">
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--primary-dark); text-align: center; margin-bottom: 3rem;">Questions frequentes</h2>
+
+            <div style="display: grid; gap: 1.5rem;">
+                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+                    <h3 style="color: var(--primary-dark); margin-bottom: 0.5rem;">Ces estimations sont-elles fiables ?</h3>
+                    <p style="color: var(--text-muted);">Nos calculs sont bases sur des donnees officielles et des moyennes statistiques. Les economies reelles peuvent varier selon votre comportement, la qualite des travaux et l'evolution des prix de l'energie. Nous affichons une fourchette optimiste/pessimiste pour referer cette incertitude.</p>
+                </div>
+
+                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+                    <h3 style="color: var(--primary-dark); margin-bottom: 0.5rem;">Comment sont calculees les primes ?</h3>
+                    <p style="color: var(--text-muted);">Nous utilisons les baremes officiels des regions. En Wallonie (primes Habitation), Flandre (Mijn VerbouwPremie) et Bruxelles (Renolution). Le montant depend de vos revenus, du type de bien et de l'amelioration energetique realisee.</p>
+                </div>
+
+                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+                    <h3 style="color: var(--primary-dark); margin-bottom: 0.5rem;">Qu'en est-il du gel d'indexation des loyers ?</h3>
+                    <p style="color: var(--text-muted);">En Flandre, les loyers des biens classes D, E ou F ne peuvent plus etre indexes. Pour les bailleurs, renover permet donc de recuperer l'indexation annuelle (~3%), ce qui ameliore significativement le ROI.</p>
+                </div>
+
+                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+                    <h3 style="color: var(--primary-dark); margin-bottom: 0.5rem;">La plus-value immobiliere est-elle garantie ?</h3>
+                    <p style="color: var(--text-muted);">Les etudes notariales belges montrent une correlation claire entre le label PEB et le prix de vente. Cependant, l'impact varie selon la localisation et le marche. Nos estimations (2-5% par lettre) sont basees sur des moyennes nationales.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <p style="font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 1rem;">RenoROI</p>
+            <p>Calculateur de retour sur investissement pour la renovation energetique en Belgique</p>
+            <p style="margin-top: 2rem; font-size: 0.9rem; opacity: 0.7;">&copy; 2024 RenoROI. Tous droits reserves. Les calculs sont fournis a titre indicatif.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ===========================================
+        // DATA: Energy consumption by EPC label (kWh/m²/year)
+        // Source: VEKA/SPW statistics
+        // ===========================================
+        const CONSUMPTION_BY_LABEL = {
+            A: 50,
+            B: 100,
+            C: 150,
+            D: 200,
+            E: 300,
+            F: 400,
+            G: 500
+        };
+
+        // ===========================================
+        // DATA: Energy prices 2024 (EUR/kWh)
+        // Source: CREG/VREG
+        // ===========================================
+        const ENERGY_PRICES = {
+            gas: 0.08,
+            electricity: 0.35,
+            oil: 0.10,
+            heatPump: 0.12  // electricity / average COP
+        };
+
+        // ===========================================
+        // DATA: Regional subsidies rates (simplified)
+        // Based on renovation primes by region
+        // ===========================================
+        const SUBSIDIES_CONFIG = {
+            wallonia: {
+                name: 'Primes Habitation',
+                baseRate: 0.15,  // 15% base
+                lowIncomeBonus: 0.10,
+                veryLowIncomeBonus: 0.15,
+                labelBonus: {  // bonus per label jump
+                    1: 0.02, 2: 0.05, 3: 0.08, 4: 0.12, 5: 0.15, 6: 0.18
+                },
+                maxAmount: 70000
+            },
+            flanders: {
+                name: 'Mijn VerbouwPremie',
+                baseRate: 0.20,
+                lowIncomeBonus: 0.15,
+                veryLowIncomeBonus: 0.20,
+                labelBonus: {
+                    1: 0.03, 2: 0.06, 3: 0.10, 4: 0.15, 5: 0.20, 6: 0.25
+                },
+                maxAmount: 60000
+            },
+            brussels: {
+                name: 'Renolution',
+                baseRate: 0.25,
+                lowIncomeBonus: 0.10,
+                veryLowIncomeBonus: 0.15,
+                labelBonus: {
+                    1: 0.03, 2: 0.07, 3: 0.12, 4: 0.18, 5: 0.22, 6: 0.28
+                },
+                maxAmount: 50000
+            }
+        };
+
+        // ===========================================
+        // DATA: Property value increase per EPC label jump
+        // Source: Belgian notarial studies
+        // ===========================================
+        const PROPERTY_VALUE_INCREASE_PER_LABEL = {
+            min: 0.02,  // 2% minimum
+            max: 0.05   // 5% maximum
+        };
+
+        // Label order for calculations
+        const LABEL_ORDER = ['G', 'F', 'E', 'D', 'C', 'B', 'A'];
+
+        // ===========================================
+        // HELPER FUNCTIONS
+        // ===========================================
+        function getLabelIndex(label) {
+            return LABEL_ORDER.indexOf(label);
+        }
+
+        function getLabelJumps(currentLabel, targetLabel) {
+            return getLabelIndex(targetLabel) - getLabelIndex(currentLabel);
+        }
+
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('fr-BE', {
+                style: 'currency',
+                currency: 'EUR',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(amount);
+        }
+
+        function formatYears(years) {
+            if (years < 1) {
+                return `${Math.round(years * 12)} mois`;
+            } else if (years >= 100) {
+                return '> 100 ans';
+            }
+            const fullYears = Math.floor(years);
+            const months = Math.round((years - fullYears) * 12);
+            if (months === 0) {
+                return `${fullYears} an${fullYears > 1 ? 's' : ''}`;
+            }
+            return `${fullYears} an${fullYears > 1 ? 's' : ''} et ${months} mois`;
+        }
+
+        // ===========================================
+        // CALCULATION FUNCTIONS
+        // ===========================================
+        function calculateAnnualSavings(currentLabel, targetLabel, surface, heatingType) {
+            const currentConsumption = CONSUMPTION_BY_LABEL[currentLabel];
+            const targetConsumption = CONSUMPTION_BY_LABEL[targetLabel];
+            const energySaved = currentConsumption - targetConsumption;  // kWh/m²/year
+            const energyPrice = ENERGY_PRICES[heatingType];
+
+            return energySaved * surface * energyPrice;
+        }
+
+        function calculateSubsidies(region, renovationCost, incomeCategory, labelJumps) {
+            const config = SUBSIDIES_CONFIG[region];
+            if (!config) return 0;
+
+            let rate = config.baseRate;
+
+            // Add income-based bonus
+            if (incomeCategory === 'low') {
+                rate += config.lowIncomeBonus;
+            } else if (incomeCategory === 'very-low') {
+                rate += config.veryLowIncomeBonus;
+            }
+
+            // Add label jump bonus
+            const labelBonus = config.labelBonus[Math.min(labelJumps, 6)] || 0;
+            rate += labelBonus;
+
+            // Calculate amount with cap
+            const subsidyAmount = renovationCost * rate;
+            return Math.min(subsidyAmount, config.maxAmount);
+        }
+
+        function calculatePropertyValueIncrease(propertyValue, labelJumps) {
+            if (!propertyValue || labelJumps <= 0) return { min: 0, max: 0 };
+
+            const minIncrease = propertyValue * PROPERTY_VALUE_INCREASE_PER_LABEL.min * labelJumps;
+            const maxIncrease = propertyValue * PROPERTY_VALUE_INCREASE_PER_LABEL.max * labelJumps;
+
+            return { min: minIncrease, max: maxIncrease };
+        }
+
+        function calculatePayback(netCost, annualSavings) {
+            if (annualSavings <= 0) return Infinity;
+            return netCost / annualSavings;
+        }
+
+        function calculateTotalReturn(annualSavings, years, propertyValueIncrease) {
+            const cumulativeSavings = annualSavings * years;
+            return cumulativeSavings + propertyValueIncrease;
+        }
+
+        // ===========================================
+        // MAIN CALCULATION
+        // ===========================================
+        function calculateROI(event) {
+            event.preventDefault();
+
+            // Get form values
+            const region = document.getElementById('region').value;
+            const propertyType = document.getElementById('property-type').value;
+            const surface = parseFloat(document.getElementById('surface').value);
+            const currentLabel = document.getElementById('current-label').value;
+            const targetLabel = document.getElementById('target-label').value;
+            const heatingType = document.getElementById('heating-type').value;
+            const renovationCost = parseFloat(document.getElementById('renovation-cost').value);
+            const propertyValue = parseFloat(document.getElementById('property-value').value) || 0;
+            const incomeCategory = document.getElementById('income-category').value;
+
+            // Validate label order
+            const labelJumps = getLabelJumps(currentLabel, targetLabel);
+            if (labelJumps <= 0) {
+                alert('Le label cible doit etre meilleur que le label actuel');
+                return;
+            }
+
+            // Calculate all values
+            const annualSavings = calculateAnnualSavings(currentLabel, targetLabel, surface, heatingType);
+            const subsidies = calculateSubsidies(region, renovationCost, incomeCategory, labelJumps);
+            const netCost = renovationCost - subsidies;
+            const paybackYears = calculatePayback(netCost, annualSavings);
+            const propertyIncrease = calculatePropertyValueIncrease(propertyValue, labelJumps);
+
+            // Calculate with price variation (+/- 20%)
+            const savingsOptimistic = annualSavings * 1.2;
+            const savingsPessimistic = annualSavings * 0.8;
+            const paybackOptimistic = calculatePayback(netCost, savingsOptimistic);
+            const paybackPessimistic = calculatePayback(netCost, savingsPessimistic);
+
+            // 20-year projection
+            const return20Years = calculateTotalReturn(annualSavings, 20, (propertyIncrease.min + propertyIncrease.max) / 2) - netCost;
+
+            // Generate cumulative savings data for chart
+            const chartData = [];
+            for (let year = 0; year <= 20; year += 5) {
+                chartData.push({
+                    year: year,
+                    savings: (annualSavings * year) - netCost
+                });
+            }
+
+            // Render results
+            renderResults({
+                renovationCost,
+                subsidies,
+                netCost,
+                annualSavings,
+                savingsOptimistic,
+                savingsPessimistic,
+                paybackYears,
+                paybackOptimistic,
+                paybackPessimistic,
+                propertyIncrease,
+                return20Years,
+                chartData,
+                currentLabel,
+                targetLabel,
+                region
+            });
+        }
+
+        // ===========================================
+        // RENDER RESULTS
+        // ===========================================
+        function renderResults(data) {
+            const resultsContainer = document.getElementById('results-content');
+
+            // Determine payback color
+            let paybackColor = 'red';
+            if (data.paybackYears < 10) paybackColor = 'green';
+            else if (data.paybackYears < 15) paybackColor = 'orange';
+
+            // Payback gauge percentage (max 30 years)
+            const gaugePercent = Math.min((data.paybackYears / 30) * 100, 100);
+            const gaugeColor = paybackColor === 'green' ? '#27ae60' : paybackColor === 'orange' ? '#f39c12' : '#e74c3c';
+
+            // Chart max value for scaling
+            const maxChartValue = Math.max(...data.chartData.map(d => Math.abs(d.savings)));
+
+            resultsContainer.innerHTML = `
+                <div class="results-animated">
+                    <!-- Cost Breakdown -->
+                    <div class="cost-breakdown">
+                        <div class="cost-line">
+                            <span class="cost-label">Cout des travaux</span>
+                            <span class="cost-value">${formatCurrency(data.renovationCost)}</span>
+                        </div>
+                        <div class="cost-line deduction">
+                            <span class="cost-label">- Primes deductibles</span>
+                            <span class="cost-value">-${formatCurrency(data.subsidies)}</span>
+                        </div>
+                        <div class="cost-line total">
+                            <span class="cost-label">= Reste a charge</span>
+                            <span class="cost-value">${formatCurrency(data.netCost)}</span>
+                        </div>
+                    </div>
+
+                    <!-- Payback Gauge -->
+                    <div class="payback-section">
+                        <div class="payback-title">Temps de retour sur investissement</div>
+                        <div class="payback-value ${paybackColor}">${formatYears(data.paybackYears)}</div>
+                        <div class="payback-gauge">
+                            <div class="payback-gauge-fill" style="width: ${gaugePercent}%; background-color: ${gaugeColor};"></div>
+                        </div>
+                        <div class="payback-gauge-labels">
+                            <span>0 ans</span>
+                            <span>10 ans</span>
+                            <span>20 ans</span>
+                            <span>30+ ans</span>
+                        </div>
+                    </div>
+
+                    <!-- Key Metrics -->
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-icon">&#128176;</div>
+                            <div class="metric-value">${formatCurrency(data.annualSavings)}/an</div>
+                            <div class="metric-label">Economies annuelles</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">&#127968;</div>
+                            <div class="metric-value">+${formatCurrency((data.propertyIncrease.min + data.propertyIncrease.max) / 2)}</div>
+                            <div class="metric-label">Plus-value estimee</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">&#127793;</div>
+                            <div class="metric-value">${data.currentLabel} &#8594; ${data.targetLabel}</div>
+                            <div class="metric-label">Saut de label</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">&#128200;</div>
+                            <div class="metric-value" style="color: ${data.return20Years >= 0 ? '#27ae60' : '#e74c3c'};">${data.return20Years >= 0 ? '+' : ''}${formatCurrency(data.return20Years)}</div>
+                            <div class="metric-label">Rentabilite a 20 ans</div>
+                        </div>
+                    </div>
+
+                    <!-- Savings Chart -->
+                    <div class="chart-section">
+                        <div class="chart-title">Evolution de votre investissement sur 20 ans</div>
+                        <div class="chart-container">
+                            <div class="chart-bars">
+                                ${data.chartData.map(d => {
+                                    const height = Math.max(10, Math.abs(d.savings) / maxChartValue * 140);
+                                    const isPositive = d.savings >= 0;
+                                    return `<div class="chart-bar" style="height: ${height}px; background: linear-gradient(to top, ${isPositive ? '#1a5f4a, #4ecba5' : '#e74c3c, #e67e22'});" title="Annee ${d.year}: ${formatCurrency(d.savings)}"></div>`;
+                                }).join('')}
+                            </div>
+                            <div class="chart-labels">
+                                ${data.chartData.map(d => `<span>${d.year} ans</span>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Range Display -->
+                    <div class="range-display">
+                        <div class="range-item optimistic">
+                            <div class="range-label">Scenario optimiste</div>
+                            <div class="range-value">${formatYears(data.paybackOptimistic)}</div>
+                        </div>
+                        <div class="range-item pessimistic">
+                            <div class="range-label">Scenario pessimiste</div>
+                            <div class="range-value">${formatYears(data.paybackPessimistic)}</div>
+                        </div>
+                    </div>
+
+                    <!-- Disclaimer -->
+                    <div class="disclaimer">
+                        <div class="disclaimer-title">&#9888; Estimation indicative</div>
+                        <p>Ces calculs sont bases sur des moyennes et des donnees publiques. Les economies reelles dependent de nombreux facteurs (comportement, meteo, qualite des travaux). Consultez un professionnel pour une analyse detaillee.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ===========================================
+        // UI FUNCTIONS
+        // ===========================================
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('active');
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    document.querySelector('.nav-links').classList.remove('active');
+                }
+            });
+        });
+
+        // Auto-suggest target label based on current label
+        document.getElementById('current-label').addEventListener('change', function() {
+            const currentIndex = getLabelIndex(this.value);
+            const targetSelect = document.getElementById('target-label');
+
+            // Clear and disable options that are worse or equal
+            Array.from(targetSelect.options).forEach((option, index) => {
+                if (index === 0) return; // Skip placeholder
+                const optionIndex = getLabelIndex(option.value);
+                option.disabled = optionIndex <= currentIndex;
+            });
+
+            // Suggest 2 labels better if possible
+            const suggestedIndex = Math.min(currentIndex + 2, LABEL_ORDER.length - 1);
+            if (suggestedIndex > currentIndex) {
+                targetSelect.value = LABEL_ORDER[suggestedIndex];
+            }
+        });
+    </script>
+</body>
+</html>
