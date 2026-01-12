@@ -1,0 +1,412 @@
+{
+  "type": "FeatureCollection",
+  "name": "communes_wallonie",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "code_ins": "62063",
+        "nom": "Liège",
+        "province": "Liège",
+        "score_opportunite": 87,
+        "pct_labels_fg": 62.9,
+        "nb_certificats": 45231,
+        "nb_labels_fg": 28456,
+        "e_spec_moyen": 285.4,
+        "pct_maisons": 35.2,
+        "pct_chauffage_mazout": 32.1,
+        "pct_avant_1945": 48.5
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[5.50, 50.58], [5.60, 50.58], [5.65, 50.62], [5.65, 50.68], [5.60, 50.72], [5.50, 50.72], [5.45, 50.68], [5.45, 50.62], [5.50, 50.58]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code_ins": "52011",
+        "nom": "Charleroi",
+        "province": "Hainaut",
+        "score_opportunite": 82,
+        "pct_labels_fg": 58.5,
+        "nb_certificats": 38542,
+        "nb_labels_fg": 22547,
+        "e_spec_moyen": 268.2,
+        "pct_maisons": 42.1,
+        "pct_chauffage_mazout": 28.5,
+        "pct_avant_1945": 45.2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[4.35, 50.35], [4.50, 50.35], [4.55, 50.40], [4.55, 50.48], [4.50, 50.52], [4.35, 50.52], [4.30, 50.48], [4.30, 50.40], [4.35, 50.35]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code_ins": "92094",
+        "nom": "Namur",
+        "province": "Namur",
+        "score_opportunite": 75,
+        "pct_labels_fg": 52.3,
+        "nb_certificats": 22156,
+        "nb_labels_fg": 11587,
+        "e_spec_moyen": 245.8,
+        "pct_maisons": 48.5,
+        "pct_chauffage_mazout": 35.2,
+        "pct_avant_1945": 38.6
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[4.80, 50.42], [4.95, 50.42], [5.00, 50.48], [5.00, 50.52], [4.95, 50.56], [4.80, 50.56], [4.75, 50.52], [4.75, 50.48], [4.80, 50.42]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code_ins": "53053",
+        "nom": "Mons",
+        "province": "Hainaut",
+        "score_opportunite": 78,
+        "pct_labels_fg": 55.8,
+        "nb_certificats": 18234,
+        "nb_labels_fg": 10175,
+        "e_spec_moyen": 258.4,
+        "pct_maisons": 45.2,
+        "pct_chauffage_mazout": 38.5,
+        "pct_avant_1945": 42.1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[3.90, 50.40], [4.05, 50.40], [4.10, 50.45], [4.10, 50.52], [4.05, 50.56], [3.90, 50.56], [3.85, 50.52], [3.85, 50.45], [3.90, 50.40]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code_ins": "63079",
+        "nom": "Verviers",
+        "province": "Liège",
+        "score_opportunite": 85,
+        "pct_labels_fg": 65.2,
+        "nb_certificats": 12456,
+        "nb_labels_fg": 8121,
+        "e_spec_moyen": 298.5,
+        "pct_maisons": 38.5,
+        "pct_chauffage_mazout": 42.3,
+        "pct_avant_1945": 55.2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[5.82, 50.56], [5.95, 50.56], [6.00, 50.60], [6.00, 50.65], [5.95, 50.68], [5.82, 50.68], [5.78, 50.65], [5.78, 50.60], [5.82, 50.56]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code_ins": "57081",
+        "nom": "Tournai",
+        "province": "Hainaut",
+        "score_opportunite": 72,
+        "pct_labels_fg": 51.2,
+        "nb_certificats": 14562,
+        "nb_labels_fg": 7456,
+        "e_spec_moyen": 242.1,
+        "pct_maisons": 52.3,
+        "pct_chauffage_mazout": 35.8,
+        "pct_avant_1945": 36.5
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[3.35, 50.55], [3.50, 50.55], [3.55, 50.60], [3.55, 50.68], [3.50, 50.72], [3.35, 50.72], [3.30, 50.68], [3.30, 50.60], [3.35, 50.55]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code_ins": "81001",
+        "nom": "Arlon",
+        "province": "Luxembourg",
+        "score_opportunite": 68,
+        "pct_labels_fg": 48.5,
+        "nb_certificats": 6542,
+        "nb_labels_fg": 3173,
+        "e_spec_moyen": 235.2,
+        "pct_maisons": 58.2,
+        "pct_chauffage_mazout": 45.2,
+        "pct_avant_1945": 32.1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[5.75, 49.65], [5.88, 49.65], [5.92, 49.70], [5.92, 49.76], [5.88, 49.80], [5.75, 49.80], [5.72, 49.76], [5.72, 49.70], [5.75, 49.65]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code_ins": "25091",
+        "nom": "Wavre",
+        "province": "Brabant wallon",
+        "score_opportunite": 55,
+        "pct_labels_fg": 38.2,
+        "nb_certificats": 8956,
+        "nb_labels_fg": 3421,
+        "e_spec_moyen": 198.5,
+        "pct_maisons": 62.1,
+        "pct_chauffage_mazout": 22.5,
+        "pct_avant_1945": 18.5
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[4.55, 50.70], [4.68, 50.70], [4.72, 50.74], [4.72, 50.80], [4.68, 50.84], [4.55, 50.84], [4.52, 50.80], [4.52, 50.74], [4.55, 50.70]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code_ins": "64065",
+        "nom": "Seraing",
+        "province": "Liège",
+        "score_opportunite": 88,
+        "pct_labels_fg": 68.5,
+        "nb_certificats": 15234,
+        "nb_labels_fg": 10435,
+        "e_spec_moyen": 312.5,
+        "pct_maisons": 32.5,
+        "pct_chauffage_mazout": 38.2,
+        "pct_avant_1945": 58.2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[5.42, 50.56], [5.52, 50.56], [5.55, 50.60], [5.55, 50.65], [5.52, 50.68], [5.42, 50.68], [5.40, 50.65], [5.40, 50.60], [5.42, 50.56]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code_ins": "52021",
+        "nom": "Châtelet",
+        "province": "Hainaut",
+        "score_opportunite": 81,
+        "pct_labels_fg": 59.8,
+        "nb_certificats": 8542,
+        "nb_labels_fg": 5108,
+        "e_spec_moyen": 275.2,
+        "pct_maisons": 45.8,
+        "pct_chauffage_mazout": 35.2,
+        "pct_avant_1945": 48.5
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[4.48, 50.38], [4.58, 50.38], [4.62, 50.42], [4.62, 50.46], [4.58, 50.50], [4.48, 50.50], [4.45, 50.46], [4.45, 50.42], [4.48, 50.38]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code_ins": "62009",
+        "nom": "Ans",
+        "province": "Liège",
+        "score_opportunite": 72,
+        "pct_labels_fg": 60.0,
+        "nb_certificats": 8542,
+        "nb_labels_fg": 5125,
+        "e_spec_moyen": 275.2,
+        "pct_maisons": 42.1,
+        "pct_chauffage_mazout": 28.5,
+        "pct_avant_1945": 45.2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[5.48, 50.68], [5.55, 50.68], [5.58, 50.72], [5.58, 50.76], [5.55, 50.78], [5.48, 50.78], [5.46, 50.76], [5.46, 50.72], [5.48, 50.68]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code_ins": "53014",
+        "nom": "Boussu",
+        "province": "Hainaut",
+        "score_opportunite": 79,
+        "pct_labels_fg": 62.5,
+        "nb_certificats": 6234,
+        "nb_labels_fg": 3896,
+        "e_spec_moyen": 285.2,
+        "pct_maisons": 55.2,
+        "pct_chauffage_mazout": 42.1,
+        "pct_avant_1945": 52.3
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[3.78, 50.42], [3.88, 50.42], [3.92, 50.45], [3.92, 50.50], [3.88, 50.54], [3.78, 50.54], [3.75, 50.50], [3.75, 50.45], [3.78, 50.42]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code_ins": "91141",
+        "nom": "Yvoir",
+        "province": "Namur",
+        "score_opportunite": 65,
+        "pct_labels_fg": 45.2,
+        "nb_certificats": 2456,
+        "nb_labels_fg": 1110,
+        "e_spec_moyen": 225.5,
+        "pct_maisons": 72.5,
+        "pct_chauffage_mazout": 55.2,
+        "pct_avant_1945": 35.2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[4.85, 50.30], [4.95, 50.30], [4.98, 50.34], [4.98, 50.38], [4.95, 50.42], [4.85, 50.42], [4.82, 50.38], [4.82, 50.34], [4.85, 50.30]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code_ins": "84077",
+        "nom": "Virton",
+        "province": "Luxembourg",
+        "score_opportunite": 62,
+        "pct_labels_fg": 42.8,
+        "nb_certificats": 3256,
+        "nb_labels_fg": 1394,
+        "e_spec_moyen": 218.5,
+        "pct_maisons": 68.5,
+        "pct_chauffage_mazout": 48.5,
+        "pct_avant_1945": 28.5
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[5.48, 49.55], [5.60, 49.55], [5.64, 49.60], [5.64, 49.66], [5.60, 49.70], [5.48, 49.70], [5.44, 49.66], [5.44, 49.60], [5.48, 49.55]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code_ins": "25014",
+        "nom": "Braine-l'Alleud",
+        "province": "Brabant wallon",
+        "score_opportunite": 48,
+        "pct_labels_fg": 32.5,
+        "nb_certificats": 9856,
+        "nb_labels_fg": 3203,
+        "e_spec_moyen": 185.2,
+        "pct_maisons": 65.2,
+        "pct_chauffage_mazout": 18.5,
+        "pct_avant_1945": 15.2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[4.32, 50.65], [4.45, 50.65], [4.48, 50.70], [4.48, 50.76], [4.45, 50.80], [4.32, 50.80], [4.28, 50.76], [4.28, 50.70], [4.32, 50.65]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code_ins": "56078",
+        "nom": "Thuin",
+        "province": "Hainaut",
+        "score_opportunite": 70,
+        "pct_labels_fg": 50.5,
+        "nb_certificats": 4562,
+        "nb_labels_fg": 2304,
+        "e_spec_moyen": 248.5,
+        "pct_maisons": 62.5,
+        "pct_chauffage_mazout": 45.8,
+        "pct_avant_1945": 38.5
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[4.25, 50.28], [4.38, 50.28], [4.42, 50.32], [4.42, 50.38], [4.38, 50.42], [4.25, 50.42], [4.22, 50.38], [4.22, 50.32], [4.25, 50.28]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code_ins": "83034",
+        "nom": "Marche-en-Famenne",
+        "province": "Luxembourg",
+        "score_opportunite": 66,
+        "pct_labels_fg": 46.8,
+        "nb_certificats": 4125,
+        "nb_labels_fg": 1930,
+        "e_spec_moyen": 232.5,
+        "pct_maisons": 68.2,
+        "pct_chauffage_mazout": 52.5,
+        "pct_avant_1945": 32.8
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[5.30, 50.20], [5.45, 50.20], [5.50, 50.25], [5.50, 50.32], [5.45, 50.36], [5.30, 50.36], [5.25, 50.32], [5.25, 50.25], [5.30, 50.20]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code_ins": "61031",
+        "nom": "Huy",
+        "province": "Liège",
+        "score_opportunite": 74,
+        "pct_labels_fg": 54.2,
+        "nb_certificats": 5862,
+        "nb_labels_fg": 3177,
+        "e_spec_moyen": 262.5,
+        "pct_maisons": 48.5,
+        "pct_chauffage_mazout": 38.5,
+        "pct_avant_1945": 42.5
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[5.18, 50.50], [5.30, 50.50], [5.34, 50.54], [5.34, 50.60], [5.30, 50.64], [5.18, 50.64], [5.14, 50.60], [5.14, 50.54], [5.18, 50.50]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code_ins": "93056",
+        "nom": "Philippeville",
+        "province": "Namur",
+        "score_opportunite": 64,
+        "pct_labels_fg": 44.5,
+        "nb_certificats": 2856,
+        "nb_labels_fg": 1271,
+        "e_spec_moyen": 228.5,
+        "pct_maisons": 72.5,
+        "pct_chauffage_mazout": 58.2,
+        "pct_avant_1945": 35.8
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[4.52, 50.15], [4.65, 50.15], [4.70, 50.20], [4.70, 50.26], [4.65, 50.30], [4.52, 50.30], [4.48, 50.26], [4.48, 50.20], [4.52, 50.15]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code_ins": "63058",
+        "nom": "Pepinster",
+        "province": "Liège",
+        "score_opportunite": 76,
+        "pct_labels_fg": 56.8,
+        "nb_certificats": 3456,
+        "nb_labels_fg": 1963,
+        "e_spec_moyen": 272.5,
+        "pct_maisons": 52.5,
+        "pct_chauffage_mazout": 42.5,
+        "pct_avant_1945": 48.5
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[5.78, 50.52], [5.88, 50.52], [5.92, 50.56], [5.92, 50.60], [5.88, 50.64], [5.78, 50.64], [5.74, 50.60], [5.74, 50.56], [5.78, 50.52]]]
+      }
+    }
+  ]
+}

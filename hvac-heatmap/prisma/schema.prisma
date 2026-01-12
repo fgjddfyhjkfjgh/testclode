@@ -1,0 +1,77 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Table des communes wallonnes
+model CommuneWallonie {
+  codeIns       String @id @map("code_ins")
+  nom           String
+  province      String
+  population    Int?
+  superficieKm2 Float? @map("superficie_km2")
+  nbLogementsTotal Int? @map("nb_logements_total")
+  revenuMedian  Int? @map("revenu_median")
+
+  stats           StatsPebCommune[]
+  scoreOpportunite ScoreOpportunite?
+
+  @@map("communes_wallonie")
+}
+
+// Statistiques PEB par commune
+model StatsPebCommune {
+  id                Int      @id @default(autoincrement())
+  codeIns           String   @map("code_ins")
+  dateCalcul        DateTime @map("date_calcul")
+  nbCertificatsTotal Int     @map("nb_certificats_total")
+  nbLabelApp        Int      @map("nb_label_a_pp") // A++
+  nbLabelAp         Int      @map("nb_label_a_p")  // A+
+  nbLabelA          Int      @map("nb_label_a")
+  nbLabelB          Int      @map("nb_label_b")
+  nbLabelC          Int      @map("nb_label_c")
+  nbLabelD          Int      @map("nb_label_d")
+  nbLabelE          Int      @map("nb_label_e")
+  nbLabelF          Int      @map("nb_label_f")
+  nbLabelG          Int      @map("nb_label_g")
+  eSpecMoyen        Float?   @map("e_spec_moyen")
+  eSpecMedian       Float?   @map("e_spec_median")
+  pctMaisons        Float?   @map("pct_maisons")
+  pctAppartements   Float?   @map("pct_appartements")
+  pctAvant1945      Float?   @map("pct_avant_1945")
+  pct19451970       Float?   @map("pct_1945_1970")
+  pct19701990       Float?   @map("pct_1970_1990")
+  pctApres1990      Float?   @map("pct_apres_1990")
+  pctChauffageGaz   Float?   @map("pct_chauffage_gaz")
+  pctChauffageMazout Float?  @map("pct_chauffage_mazout")
+  pctChauffageElec  Float?   @map("pct_chauffage_elec")
+  pctChauffagePac   Float?   @map("pct_chauffage_pac")
+
+  commune CommuneWallonie @relation(fields: [codeIns], references: [codeIns])
+
+  @@unique([codeIns, dateCalcul])
+  @@map("stats_peb_commune")
+}
+
+// Score d'opportunité par commune
+model ScoreOpportunite {
+  codeIns            String   @id @map("code_ins")
+  scoreGlobal        Float    @map("score_global")
+  scoreDensiteFg     Float    @map("score_densite_fg")
+  scoreVolumeAbsolu  Float    @map("score_volume_absolu")
+  scoreAccessibilite Float?   @map("score_accessibilite")
+  scorePouvoirAchat  Float?   @map("score_pouvoir_achat")
+  scorePrimes        Float?   @map("score_primes")
+  dateCalcul         DateTime @map("date_calcul")
+
+  commune CommuneWallonie @relation(fields: [codeIns], references: [codeIns])
+
+  @@map("score_opportunite")
+}
